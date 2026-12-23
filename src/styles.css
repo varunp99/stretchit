@@ -12,14 +12,14 @@ button{cursor:pointer}
 .stage{position:relative;width:100%;height:100%;touch-action:none}
 .stage-note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);padding:2rem;pointer-events:none}
 
-.explorer{position:fixed;inset:0;overflow:hidden;display:grid;grid-template:"left stage right" minmax(0,1fr) "credit credit credit" auto/clamp(14rem,27vw,23rem) minmax(0,1fr) clamp(13.5rem,23vw,20.5rem)}
+.explorer{position:fixed;inset:0;overflow:hidden;display:grid;grid-template:"left stage right" minmax(0,1fr)/clamp(14rem,27vw,23rem) minmax(0,1fr) clamp(13.5rem,23vw,20.5rem)}
 /* The body is drawn only in the stage cell, so zooming slides it under the solid panels, never behind text. */
 .explorer>.stage,.explorer>.stage-note{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden}
 .panel{background:var(--paper);display:flex;flex-direction:column;padding:1.5rem clamp(1rem,2vw,1.75rem);min-height:0;overflow-y:auto}
 .panel{justify-content:space-between;gap:1.5rem}
 .panel.left{grid-area:left;border-right:1px solid var(--line)}
 .panel.right{grid-area:right;border-left:1px solid var(--line)}
-.mast{text-align:right}
+.mast{display:flex;justify-content:flex-end;align-items:baseline;gap:1rem}
 .mast h1{font-size:1.35rem}
 .readout h2{font-size:clamp(1.7rem,2.9vw,2.7rem);margin-bottom:.6rem;color:var(--blue)}
 .readout h2.idle{color:var(--ink);font-size:1.5rem}
@@ -40,8 +40,6 @@ legend{font-size:.88rem;color:var(--soft);margin-bottom:.3rem;padding:0}
 fieldset button,.nudge button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;font-size:.94rem}
 fieldset button:hover,.nudge button:hover:enabled{border-color:var(--ink)}
 fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.credit{grid-area:credit;background:var(--paper);border-top:1px solid var(--line);padding:.5rem clamp(1rem,2vw,1.75rem);font-size:.76rem;color:var(--soft)}
-.credit a{color:inherit}
 
 .page{min-height:100vh;background:var(--paper)}
 .refine{background:var(--stage);border-bottom:1px solid var(--line);padding:.85rem clamp(1rem,4vw,3rem)}
@@ -87,15 +85,22 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
 .video figcaption span,.sources span{display:block;color:var(--soft);font-size:.94rem}
 .sources{list-style:none;display:grid;gap:.7rem}
 .fine{margin-top:1.4rem;font-size:.88rem;color:var(--soft)}
+.about{max-width:40rem;padding:3rem clamp(1rem,4vw,3rem) 4rem}
+.about h1{font-size:clamp(2rem,4.4vw,3.1rem);margin-bottom:1rem}
+.about h2{font-size:1.25rem;margin:2rem 0 .4rem}
+.about p+p{margin-top:.6rem}
+.about .back{margin-top:2.4rem}
 .lost{padding:4rem 2rem;display:grid;gap:1rem;justify-items:start}
 
 @media(max-width:860px){
   /* Phone: title and search on top, then the body, then the name and controls. */
-  .explorer{grid-template:"top" auto "stage" minmax(0,1fr) "read" 9.6rem "ctrl" auto "credit" auto/minmax(0,1fr)}
+  .explorer{grid-template:"top" auto "stage" minmax(0,1fr) "read" 9.6rem "ctrl" auto "about" auto/minmax(0,1fr)}
   .panel{display:contents}
-  .mast,.search{grid-area:top;align-self:center}
+  .mast{display:contents}
+  .mast h1,.search{grid-area:top;align-self:center}
   .explorer::before{content:"";grid-area:top;background:var(--paper);border-bottom:1px solid var(--line);height:4rem}
-  .mast{padding-left:1rem;justify-self:start}
+  .mast h1{padding-left:1rem;justify-self:start}
+  .mast a{grid-area:about;background:var(--paper);padding:0 1rem .7rem;text-align:right;font-size:.92rem}
   .search{justify-self:end;margin-right:1rem;width:min(13rem,54vw);z-index:2}
   .search label{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
   .search ul{top:calc(100% + .35rem);bottom:auto}
@@ -109,7 +114,6 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
   .controls{grid-area:ctrl;background:var(--paper);padding:.2rem 1rem .6rem;gap:.4rem}
   fieldset button{padding:.3rem .6rem;font-size:.88rem}
   .controls legend{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
-  .credit{padding:.4rem 1rem;font-size:.64rem;line-height:1.3}
   .cols{grid-template-columns:minmax(0,1fr);padding-top:1rem}.cols aside{position:static}.cols aside .stage{height:44vh}
   .refine form{grid-template-columns:minmax(0,1fr);justify-items:start}
 }

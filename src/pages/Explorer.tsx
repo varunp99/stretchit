@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { muscleById, muscles, sideLabel, type Side } from '../../shared/muscles';
 import { stretchById } from '../../shared/stretches';
 import { parseKey, resolveSide } from '../../shared/spatial';
@@ -83,9 +84,8 @@ export default function Explorer() {
           {depths.map(([n, d]) => <button key={n} type="button" aria-pressed={depth === d} onClick={() => { setDepth(d); setHover(null); setTapped(null); }}>{n}</button>)}
         </fieldset>
       </div>
-      <header className="mast"><h1>stretch it</h1></header>
+      <header className="mast"><Link to="/about">about</Link><h1>stretch it</h1></header>
       </div>
-      <footer className="credit">Model adapted from <a href="https://www.z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0) and BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). General information, not medical advice.</footer>
     </main>
   );
 }
