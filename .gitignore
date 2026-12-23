@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-pages
+.env
+.env.local
+assets-src
+.DS_Store

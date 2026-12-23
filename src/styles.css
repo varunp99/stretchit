@@ -1,0 +1,116 @@
+:root{--stage:#dce4e3;--paper:#f4f7f6;--ink:#17211f;--soft:#4c5a58;--line:#b9c6c4;--blue:#1d49c9;--warn:#8a2f1d;font-family:'Schibsted Grotesk Variable',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:var(--stage)}
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,p,ol,ul,dl,dd,figure,fieldset{margin:0;padding:0}
+h1,h2{line-height:1.12;font-weight:650;letter-spacing:-.015em;text-wrap:balance}
+a{color:var(--blue);text-underline-offset:.18em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.button{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:.6rem 1.1rem;font-weight:600;text-decoration:none}
+.button:disabled{background:#8c9a9d;cursor:default}
+.stage{position:relative;width:100%;height:100%;touch-action:none}
+.stage-note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);padding:2rem;pointer-events:none}
+
+.explorer{position:fixed;inset:0;overflow:hidden;display:grid;grid-template:"left stage right" minmax(0,1fr) "credit credit credit" auto/clamp(14rem,27vw,23rem) minmax(0,1fr) clamp(13.5rem,23vw,20.5rem)}
+/* The body is drawn only in the stage cell, so zooming slides it under the solid panels, never behind text. */
+.explorer>.stage,.explorer>.stage-note{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden}
+.panel{background:var(--paper);display:flex;flex-direction:column;padding:1.5rem clamp(1rem,2vw,1.75rem);min-height:0;overflow-y:auto}
+.panel{justify-content:space-between;gap:1.5rem}
+.panel.left{grid-area:left;border-right:1px solid var(--line)}
+.panel.right{grid-area:right;border-left:1px solid var(--line)}
+.mast{text-align:right}
+.mast h1{font-size:1.35rem}
+.readout h2{font-size:clamp(1.7rem,2.9vw,2.7rem);margin-bottom:.6rem;color:var(--blue)}
+.readout h2.idle{color:var(--ink);font-size:1.5rem}
+.readout .button{margin-top:.8rem}
+.side{font-weight:600;color:var(--soft);min-height:1.5em}
+.state{margin-top:.7rem;font-weight:600}
+.search{position:relative}
+.search label{display:block;font-size:.88rem;color:var(--soft);margin-bottom:.3rem}
+.search input{width:100%;padding:.55rem .75rem;border:1px solid var(--soft);border-radius:6px;background:#fff}
+.search ul{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:6px;position:absolute;left:0;right:0;bottom:calc(100% + .35rem);max-height:55vh;overflow-y:auto}
+.search li a{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.5rem .75rem;color:var(--ink);text-decoration:none}
+.search li a:hover,.search li a:focus-visible{background:var(--blue);color:#fff;outline-offset:-3px}
+.search small{white-space:nowrap;opacity:.8}
+.search .empty{padding:.6rem .75rem;color:var(--soft)}
+.controls{display:grid;gap:1rem}
+fieldset{border:0;display:flex;flex-wrap:wrap;gap:.4rem;min-width:0}
+legend{font-size:.88rem;color:var(--soft);margin-bottom:.3rem;padding:0}
+fieldset button,.nudge button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;font-size:.94rem}
+fieldset button:hover,.nudge button:hover:enabled{border-color:var(--ink)}
+fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.credit{grid-area:credit;background:var(--paper);border-top:1px solid var(--line);padding:.5rem clamp(1rem,2vw,1.75rem);font-size:.76rem;color:var(--soft)}
+.credit a{color:inherit}
+
+.page{min-height:100vh;background:var(--paper)}
+.refine{background:var(--stage);border-bottom:1px solid var(--line);padding:.85rem clamp(1rem,4vw,3rem)}
+.refine summary{cursor:pointer;font-weight:600;width:fit-content}
+.refine form{display:grid;grid-template-columns:minmax(0,34rem) auto;gap:.4rem .8rem;align-items:end;justify-content:start;margin-top:.9rem}
+.refine label{grid-column:1/-1}
+.refine textarea{width:100%;resize:vertical;border:1px solid var(--soft);border-radius:6px;padding:.55rem .75rem;background:#fff;display:block}
+.nudge{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.8rem 0 .3rem}
+.nudge span{color:var(--soft);font-size:.94rem;margin-right:.3rem}
+.matches{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;max-width:64rem;margin:.8rem 0 .4rem}
+.matches a{display:grid;gap:.25rem;height:100%;align-content:start;background:#fff;border:2px solid var(--c);border-radius:8px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}
+.matches a:hover{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.matches strong{color:var(--c);font-size:1.08rem;line-height:1.25}
+.matches em{font-style:normal;font-size:.88rem;color:var(--soft)}
+.matches small{color:var(--soft);text-decoration:underline;text-underline-offset:.18em}
+.notice{color:var(--soft);margin:.6rem 0}
+.error,.safety{color:var(--warn);margin:.7rem 0;max-width:44rem}
+.cols{display:grid;grid-template-columns:minmax(16rem,24rem) minmax(0,40rem);gap:clamp(1.5rem,5vw,4.5rem);padding:2rem clamp(1rem,4vw,3rem) 4rem;max-width:78rem}
+.cols aside{position:sticky;top:1.5rem;align-self:start}
+.cols aside .stage{height:min(66vh,34rem);background:var(--stage);border-radius:10px;overflow:hidden;margin-bottom:.7rem}
+.key{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center;font-size:.88rem;margin-bottom:.6rem}
+.key i{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.35rem}
+.cols main h1{font-size:clamp(2rem,4.4vw,3.1rem)}
+.lede{font-size:1.12rem;color:var(--soft);margin-top:.6rem}
+.cols section{margin-top:2.2rem}
+.cols section h2{font-size:1.5rem;margin-bottom:.5rem}
+.note{margin-top:.6rem;color:var(--soft)}
+.dose{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;margin:1.2rem 0;padding:.9rem 0;border-block:1px solid var(--line)}
+.dose dt{font-size:.88rem;color:var(--soft)}
+.dose dd{font-weight:600}
+.steps{padding-left:1.4rem;margin-bottom:1rem}
+.steps li{margin-bottom:.55rem;padding-left:.3rem}
+.steps li::marker{font-weight:650;color:var(--blue)}
+.tips{padding-left:1.15rem}
+.tips li{margin-bottom:.45rem}
+.avoid{margin-top:1rem;color:var(--warn)}
+.video{margin-bottom:1.1rem}
+.video button,.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block}
+.video button{background:var(--ink);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.video button:hover{background:#25332f}
+.video svg{width:1.6rem;fill:currentColor}
+.video figcaption{margin-top:.5rem}
+.video figcaption span,.sources span{display:block;color:var(--soft);font-size:.94rem}
+.sources{list-style:none;display:grid;gap:.7rem}
+.fine{margin-top:1.4rem;font-size:.88rem;color:var(--soft)}
+.lost{padding:4rem 2rem;display:grid;gap:1rem;justify-items:start}
+
+@media(max-width:860px){
+  /* Phone: title and search on top, then the body, then the name and controls. */
+  .explorer{grid-template:"top" auto "stage" minmax(0,1fr) "read" 9.6rem "ctrl" auto "credit" auto/minmax(0,1fr)}
+  .panel{display:contents}
+  .mast,.search{grid-area:top;align-self:center}
+  .explorer::before{content:"";grid-area:top;background:var(--paper);border-bottom:1px solid var(--line);height:4rem}
+  .mast{padding-left:1rem;justify-self:start}
+  .search{justify-self:end;margin-right:1rem;width:min(13rem,54vw);z-index:2}
+  .search label{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+  .search ul{top:calc(100% + .35rem);bottom:auto}
+  .readout{grid-area:read;padding:.7rem 1rem;background:var(--paper);border-top:1px solid var(--line);overflow:auto}
+  .readout h2,.readout h2.idle{font-size:1.35rem;margin-bottom:.2rem}.readout p{font-size:.92rem;line-height:1.35}.readout .side{min-height:0}.readout .state{margin-top:.2rem}
+  /* After a tap, the button sits beside the side label so long text can never push it out of view. */
+  .readout:has(.button){display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center}
+  .readout:has(.button)>*{grid-column:1/-1}
+  .readout:has(.button) .side{grid-area:1/1}
+  .readout .button{grid-area:1/2;margin:0;padding:.3rem .9rem;font-size:.92rem}
+  .controls{grid-area:ctrl;background:var(--paper);padding:.2rem 1rem .6rem;gap:.4rem}
+  fieldset button{padding:.3rem .6rem;font-size:.88rem}
+  .controls legend{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+  .credit{padding:.4rem 1rem;font-size:.64rem;line-height:1.3}
+  .cols{grid-template-columns:minmax(0,1fr);padding-top:1rem}.cols aside{position:static}.cols aside .stage{height:44vh}
+  .refine form{grid-template-columns:minmax(0,1fr);justify-items:start}
+}
+@media(prefers-reduced-motion:no-preference){.button,fieldset button,.matches a,.nudge button{transition:background-color .12s,border-color .12s}}

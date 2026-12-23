@@ -1,0 +1,7 @@
+body.glb is adapted from the Z-Anatomy FBX models (github.com/LluisV/Z-Anatomy).
+Changes: muscles grouped and renamed, fascia, bursae and labels removed, the tendon sheet of the side abdominal muscles trimmed where it covers the rectus abdominis, geometry simplified and compressed.
+
+"BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan"
+"Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0"
+
+This adapted model is shared under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
