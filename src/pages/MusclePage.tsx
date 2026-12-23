@@ -63,11 +63,10 @@ function StretchView({ s, note }: { s: Stretch; note?: string }) {
     <>
       <section>
         <h2>{s.name}</h2>
-        <p>{s.summary}</p>
         {note && <p className="note">{note}</p>}
-        <dl className="dose"><div><dt>Hold</dt><dd>{s.hold}</dd></div><div><dt>Repeat</dt><dd>{s.repeat}</dd></div><div><dt>You need</dt><dd>{s.need}</dd></div></dl>
         <ol className="steps">{s.steps.map((x) => <li key={x}>{x}</li>)}</ol>
         <p><strong>Where you should feel it:</strong> {s.feel}</p>
+        <dl className="dose"><div><dt>Hold</dt><dd>{s.hold}</dd></div><div><dt>Repeat</dt><dd>{s.repeat}</dd></div><div><dt>You need</dt><dd>{s.need}</dd></div></dl>
       </section>
       <section>
         <h2>Tips and tricks</h2>

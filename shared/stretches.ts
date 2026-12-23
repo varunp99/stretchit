@@ -2,7 +2,6 @@ export interface Source { title: string; publisher: string; url: string }
 export interface Stretch {
   id: string;
   name: string;
-  summary: string;
   hold: string;
   repeat: string;
   need: string;
@@ -19,12 +18,15 @@ const orthoKnee = { title: 'Knee Conditioning Program', publisher: 'OrthoInfo, A
 const orthoFoot = { title: 'Foot and Ankle Conditioning Program', publisher: 'OrthoInfo, American Academy of Orthopaedic Surgeons', url: 'https://www.orthoinfo.org/recovery/foot-and-ankle-conditioning-program/' };
 const mayo = { title: 'A guide to basic stretches', publisher: 'Mayo Clinic', url: 'https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848' };
 const harvardBack = { title: 'Relieve low back pain with stretching', publisher: 'Harvard Health Publishing', url: 'https://www.harvardhealth.org/pain/relieve-low-back-pain-with-stretching' };
+const orthoElbow = { title: 'Therapeutic Exercise Program for Epicondylitis', publisher: 'American Academy of Orthopaedic Surgeons, via Stony Brook Medicine', url: 'https://www.stonybrookmedicine.edu/sites/default/files/elbow.pdf' };
+const summitHand = { title: 'Four Hand Stretches You Might Not Have Tried Before', publisher: 'Summit Orthopedics', url: 'https://www.summitortho.com/2022/02/02/four-hand-stretches-you-might-not-have-tried-before/' };
+const vchHand = { title: 'Hand Exercises', publisher: 'Vancouver Coastal Health', url: 'https://www.vch.ca/en/media/24081' };
+const forearmTurn = { title: 'Forearm pronation and supination stretch', publisher: 'ColumbiaDoctors', url: 'https://www.columbiadoctors.org/health-library/multimedia/forearm-pronation-supination-stretch/' };
 const urgentBack = ' Get urgent help for back pain with numbness around the groin, new leg weakness, or trouble controlling your bladder or bowels.';
 
 export const stretches: Stretch[] = [
   {
     id: 'ear-to-shoulder', name: 'Ear-to-shoulder tilt',
-    summary: 'Tilt your head sideways and let its weight lengthen the opposite side of your neck.',
     hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'A firm chair, or stand',
     steps: [
       'Sit or stand tall with your shoulders relaxed.',
@@ -41,7 +43,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'nose-to-armpit', name: 'Nose-to-armpit stretch',
-    summary: 'Turn and drop your head toward one armpit to lengthen the back corner of the neck on the other side.',
     hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'A firm chair, or stand',
     steps: [
       'Sit or stand tall with your shoulders relaxed.',
@@ -61,7 +62,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'doorway-chest', name: 'Doorway chest stretch',
-    summary: 'Rest your arms on a door frame and step through until your chest opens.',
     hold: 'About 15 seconds', repeat: '3 times', need: 'An open doorway',
     steps: [
       'Stand in an open doorway with your arms out to the sides and elbows bent to a right angle.',
@@ -81,7 +81,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'cross-body-arm', name: 'Cross-body arm stretch',
-    summary: 'Draw one arm across your chest to lengthen the back of that shoulder.',
     hold: '30 seconds', repeat: '4 times each side', need: 'Nothing',
     steps: [
       'Stand or sit tall and relax your shoulders.',
@@ -98,7 +97,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'childs-pose-reach', name: "Child's pose with side reach",
-    summary: 'Sit back on your heels with your arms long, then walk your hands to one side.',
     hold: '20 to 30 seconds', repeat: '2 to 3 times each side', need: 'A mat or carpet',
     steps: [
       'Kneel on all fours, then sit your hips back toward your heels.',
@@ -118,7 +116,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'cobra', name: 'Cobra stretch',
-    summary: 'Lie on your front and prop your chest up, so the front of your belly lengthens while your hips stay down.',
     hold: '15 to 30 seconds', repeat: '2 to 4 times', need: 'Floor space and a mat',
     steps: [
       'Lie on your front with your legs straight behind you.',
@@ -140,7 +137,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'standing-side-bend', name: 'Standing side bend',
-    summary: 'Reach one arm overhead and lean away from it to lengthen that side of your waist.',
     hold: '20 to 30 seconds', repeat: '2 to 5 times each side', need: 'Nothing. A chair if you prefer to sit',
     steps: [
       'Stand tall with your feet hip-width apart.',
@@ -159,11 +155,11 @@ export const stretches: Stretch[] = [
       { title: '8 oblique stretches for a healthy back, core, and more', publisher: 'Hinge Health', url: 'https://www.hingehealth.com/resources/articles/oblique-stretches-back/' },
       { title: 'How to do a standing side bend', publisher: 'Hinge Health', url: 'https://www.hingehealth.com/gb/en/resources/articles/side-bend/' },
       { title: 'How to perform the Quadratus Lumborum Stretch', publisher: 'Physitrack', url: 'https://www.physitrack.com/en-nz/exercise-library/how-to-perform-the-quadratus-lumborum-stretch-exercise' },
+      { title: 'The Side-Bend Stretch: A Gentle Exercise', publisher: 'Cedars-Sinai', url: 'https://www.cedars-sinai.org/health-topics/the-side-bend-stretch-a-gentle-exercise' },
     ],
   },
   {
     id: 'knees-to-chest', name: 'Knees-to-chest stretch',
-    summary: 'Lie on your back and hug your knees in, so your lower back rounds and lengthens.',
     hold: '15 to 30 seconds', repeat: '2 to 4 times', need: 'Floor space and a mat',
     steps: [
       'Lie on your back with your knees bent and your feet flat on the floor.',
@@ -184,7 +180,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'lying-knee-roll', name: 'Lying knee roll',
-    summary: 'Lie on your back and let both knees drop to one side for a gentle twist through the lower back.',
     hold: '10 to 30 seconds', repeat: '2 to 5 times each side', need: 'Floor space and a mat, or a bed',
     steps: [
       'Lie on your back with your knees bent, feet flat and knees together.',
@@ -206,7 +201,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'kneeling-hip-flexor', name: 'Kneeling hip flexor stretch',
-    summary: 'Kneel on one knee and glide forward to open the front of that hip.',
     hold: 'About 30 seconds', repeat: '2 to 3 times each side', need: 'A folded towel or cushion',
     steps: [
       'Kneel on the side you want to stretch, with a folded towel under that knee.',
@@ -223,7 +217,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'standing-quad', name: 'Standing quad stretch',
-    summary: 'Stand on one leg and draw the other heel toward your buttock.',
     hold: '30 to 60 seconds', repeat: '2 to 3 times each side', need: 'A wall or chair for balance',
     steps: [
       'Hold a wall or the back of a chair for balance.',
@@ -240,7 +233,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'lying-hamstring', name: 'Lying hamstring stretch',
-    summary: 'Lie on your back and raise one leg, straightening the knee until the back of the thigh lengthens.',
     hold: '30 to 60 seconds', repeat: '2 to 3 times each side', need: 'A towel or strap helps',
     steps: [
       'Lie on your back with both knees bent.',
@@ -257,7 +249,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'figure-four', name: 'Lying figure-four stretch',
-    summary: 'Lie on your back, cross one ankle over the other knee, and draw the legs in.',
     hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'A mat or carpet',
     steps: [
       'Lie on your back with both knees bent and feet flat.',
@@ -277,7 +268,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'butterfly', name: 'Butterfly stretch',
-    summary: 'Sit with the soles of your feet together and let your knees fall open.',
     hold: '30 to 60 seconds', repeat: '2 to 3 times', need: 'A mat or carpet',
     steps: [
       'Sit on the floor and bring the soles of your feet together.',
@@ -297,7 +287,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'calf-straight-knee', name: 'Wall calf stretch, knee straight',
-    summary: 'Lean toward a wall with one leg straight behind you and its heel down.',
     hold: '30 seconds', repeat: '4 times each side', need: 'A wall',
     steps: [
       'Face a wall and rest your hands on it.',
@@ -314,7 +303,6 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'calf-bent-knee', name: 'Wall calf stretch, knee bent',
-    summary: 'The same wall stretch with the back knee bent, which moves the pull to the deeper, lower calf.',
     hold: '30 seconds', repeat: '4 times each side', need: 'A wall',
     steps: [
       'Face a wall and rest your hands on it.',
@@ -328,6 +316,403 @@ export const stretches: Stretch[] = [
     avoid: 'Stop and get medical advice if one calf is swollen, warm and painful, because that can be a blood clot.',
     video: { id: 'waHJEivf-No', title: 'Wall Calf Stretch (Knee Bent)', by: 'FH5 PrehabLibrary' },
     sources: [orthoFoot],
+  },
+  {
+    id: 'look-up-tilt', name: 'Look-up neck tilt',
+    hold: 'Up to 30 seconds', repeat: '4 to 6 times each side', need: 'A firm chair',
+    steps: [
+      'Sit tall with your shoulders relaxed.',
+      'Put your opposite hand just below the collarbone on the side you want to stretch, and press down lightly to hold it still.',
+      'Tilt your head away from that side, ear toward the other shoulder.',
+      'Slowly turn your chin and eyes up toward the ceiling until you feel a stretch, and hold.',
+      'Look forward again, bring your head up slowly and change sides.',
+    ],
+    feel: 'Down the front and side of your neck, from behind the ear to the collarbone.',
+    tips: ['If the back of your neck feels pinched, tuck your chin slightly.', 'Go slowly. This muscle needs only a small movement.', 'The video puts the arm behind the back to keep the shoulder down. Either way works.'],
+    avoid: 'Do not press on your throat or drop your head all the way back. Stop if you feel dizzy or faint, if your vision changes, or if pain or tingling runs down your arm.',
+    video: { id: 'Pvi3XPpQLGg', title: 'SCM Stretch', by: 'Cara Giusti, PT, DPT' },
+    sources: [
+      { title: 'All About the Sternocleidomastoid Muscle', publisher: 'PT Progress', url: 'https://www.ptprogress.com/sternocleidomastoid-muscle/' },
+      { title: 'Bilateral Sternocleidomastoid Stretch', publisher: 'Rehab Hero', url: 'https://www.rehabhero.ca/exercise/bilateral-sternocleidomastoid-stretch' },
+      { title: 'Anterior Neck (Sternocleidomastoid Emphasis)', publisher: 'Northwestern Health Sciences University', url: 'https://www.nwhealth.edu/wp-content/uploads/2019/04/NWHSU-clinic-stretching-handouts-SCM.pdf' },
+    ],
+  },
+  {
+    id: 'chin-tuck-nod', name: 'Chin tuck with a nod',
+    hold: 'About 3 slow breaths', repeat: '3 times', need: 'A firm chair',
+    steps: [
+      'Sit tall and look straight ahead.',
+      'Draw your chin straight back, as if making a double chin.',
+      'Rest one hand on the top and back of your head. Keep the other hand lightly on your chin.',
+      'Keep the tuck and gently guide the top of your head forward and down, like a small nod.',
+      'Hold while you breathe, then let go and lift your head slowly.',
+    ],
+    feel: 'Right at the base of your skull.',
+    tips: ['Think about making the back of your neck long.', 'If you feel it lower down, near your shoulders, you have bent too far. Make the nod smaller.', 'You can do the tuck lying down instead, with a small rolled towel under the base of your skull.'],
+    avoid: 'Do not pull hard with your hands. Stop if you feel dizzy, or if pain or tingling runs down your arm.',
+    video: { id: 'mGFYkIsPOoY', title: 'Suboccipital Stretch', by: 'Cara Giusti, PT, DPT' },
+    sources: [
+      { title: 'Cervical flexion stretch with retraction', publisher: 'Physitrack', url: 'https://us.physitrack.com/home-exercise-video/cervical-flexion-stretch-with-retraction' },
+      { title: 'Suboccipital Stretch (Supine)', publisher: 'Hattiesburg Clinic', url: 'https://iris.hattiesburgclinic.com/patadv/exkit/Orthopedic/English/0290000984spnm008m_English.html' },
+    ],
+  },
+  {
+    id: 'upper-back-reach', name: 'Upper back reach',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times', need: 'Nothing. A chair if you prefer to sit',
+    steps: [
+      'Sit or stand tall.',
+      'Raise your arms in front of you to about shoulder height and clasp your hands.',
+      'Drop your chin toward your chest.',
+      'Reach straight forward and round your upper back, letting your shoulder blades slide apart.',
+      'Hold while you breathe, then sit up tall again.',
+    ],
+    feel: 'Across your upper back, between the shoulder blades.',
+    tips: ['Imagine someone gently pulling your hands forward.', 'Round the upper back only. Your lower back and hips stay still.', 'The video does this on the floor with straight legs. A chair works just as well.'],
+    avoid: 'Do not force your chin down. Stop if you feel sharp pain, or if pain or tingling runs down your arm.',
+    video: { id: 'EX79wuWLcZc', title: 'Rhomboid Stretch in Long Sitting', by: 'Ask Doctor Jo' },
+    sources: [
+      { title: 'Lower neck and upper back (rhomboid) stretch', publisher: 'ColumbiaDoctors', url: 'https://www.columbiadoctors.org/health-library/multimedia/lower-neck-upper-back-rhomboid-stretch/' },
+      { title: 'Rhomboid and middle traps stretch', publisher: 'Physitrack', url: 'https://us.physitrack.com/home-exercise-video/rhomboid-and-middle-traps-stretch' },
+      { title: 'Trapezius (Lower): Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/lower-trapezius-stretching/' },
+    ],
+  },
+  {
+    id: 'behind-back-pull', name: 'Behind-the-back arm pull',
+    hold: '20 to 30 seconds', repeat: 'As needed, with 30 to 60 seconds of rest between', need: 'Nothing',
+    steps: [
+      'Stand or sit tall.',
+      'Put the arm you want to stretch behind your back.',
+      'Hold that wrist with your other hand.',
+      'Gently pull the arm across behind you, and tilt your head away from it.',
+      'Hold a light stretch, then let go slowly and change sides.',
+    ],
+    feel: 'At the top of your shoulder. It should feel easy, not strong.',
+    tips: ['Keep the shoulder down as you pull.', 'Stand upright. Leaning forward takes the stretch away.', 'If you cannot reach your wrist, hold a small towel between your hands.'],
+    avoid: 'Stop if you feel a pinch in the shoulder. Skip it if your shoulder is injured, has recently dislocated or was recently operated on, unless your clinician says it is fine.',
+    video: { id: 'S4JoZx7MNOs', title: 'Supraspinatus stretch behind the back', by: 'Sportsinjuryclinic.net' },
+    sources: [
+      { title: 'Supraspinatus Stretch', publisher: 'Rehab Hero', url: 'https://www.rehabhero.ca/exercise/supraspinatus-stretch' },
+      { title: 'Assisted supraspinatus stretch', publisher: 'Physitrack', url: 'https://au.physitrack.com/home-exercise-video/assisted-supraspinatus-stretch' },
+      { title: 'Deltoid (Middle): Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/middle-deltoid-stretching/' },
+      { title: 'Coracobrachialis: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/coracobrachialis-stretching/' },
+    ],
+  },
+  {
+    id: 'doorway-rotation', name: 'Doorway shoulder rotation',
+    hold: '5 seconds at first, building up to 30 to 60', repeat: '3 times each side', need: 'An open doorway',
+    steps: [
+      'Stand in a doorway and bend your elbow to a right angle, tucked against your side.',
+      'Place your palm on the door frame.',
+      'Use your other hand to hold that elbow against your body.',
+      'Turn your body slowly away from the frame until you feel a stretch, and hold.',
+      'Turn back and change sides.',
+    ],
+    feel: 'Deep in the front of the shoulder or in the armpit.',
+    tips: ['Move your feet as you turn, so your back does not twist.', 'If your elbow drifts away from your side, turn back a little.', 'Turn only a little further each week.'],
+    avoid: 'Do not force the turn. Skip it if your shoulder has dislocated before or was recently operated on, unless your clinician says it is fine.',
+    video: { id: 'IRN1B8ms9Zs', title: 'Shoulder External Rotation Stretch 2', by: 'NHS Bolton physiotherapy' },
+    sources: [
+      { title: 'Exercises for Shoulder Flexibility: External Rotation', publisher: 'UMass Memorial Health', url: 'https://www.ummhealth.org/health-library/exercises-for-shoulder-flexibility-external-rotation' },
+      { title: 'Subscapularis: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/subscapularis-stretching/' },
+    ],
+  },
+  {
+    id: 'chair-turn', name: 'Seated chair turn',
+    hold: 'About 30 seconds', repeat: '3 times each side', need: 'A sturdy chair with a back',
+    steps: [
+      'Sit sideways on a chair, with the side you want to stretch next to the chair back.',
+      'Hang that arm over the back of the chair and hold on.',
+      'Sit tall and let that shoulder blade slide back toward your spine.',
+      'Slowly turn your chest away from the chair back until you feel a stretch over your ribs, and hold.',
+      'Turn back slowly and change sides.',
+    ],
+    feel: 'Over the side of your ribs, below the armpit.',
+    tips: ['Turn from your chest, not only your head.', 'Keep both feet flat so your hips stay still.', 'Breathe out as you turn.'],
+    avoid: 'Stop if you feel a pinch in the front of your shoulder. Skip it if you may have a broken or bruised rib.',
+    video: { id: 'x-IlB7zAnFs', title: 'Serratus Anterior Self-Stretch', by: 'Morphopedics' },
+    sources: [
+      { title: 'Serratus Anterior: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/serratus-anterior-stretching/' },
+      { title: '7 Great Serratus Anterior and Posterior Exercises', publisher: 'Onnit', url: 'https://www.onnit.com/blogs/the-edge/7-great-serratus-anterior-posterior-exercises' },
+    ],
+  },
+  {
+    id: 'biceps-wall', name: 'Biceps wall stretch',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'A wall',
+    steps: [
+      'Stand side-on to a wall, about an arm away.',
+      'Reach your arm out and slightly behind you, and rest your palm on the wall. Start low, near hip height.',
+      'Straighten your elbow without locking it.',
+      'Turn your chest slowly away from the wall until you feel a stretch, and hold.',
+      'Turn back and change sides.',
+    ],
+    feel: 'Along the front of your upper arm. You may also feel it in the front of the shoulder and the chest.',
+    tips: ['Keep your shoulder down, away from your ear.', 'A higher hand makes it stronger. The video shows it at shoulder height.', 'For more, tilt your head away from the wall.'],
+    avoid: 'Do not lock your elbow. Ease off if your hand tingles or the front of your shoulder pinches.',
+    video: { id: 'QY4gCIYbGQk', title: 'Bicep Stretch', by: 'Baptist Health' },
+    sources: [
+      { title: 'Biceps stretch', publisher: 'ColumbiaDoctors', url: 'https://www.columbiadoctors.org/health-library/multimedia/biceps-stretch/' },
+      { title: '8 Best Bicep Stretches to Manage Arm Pain', publisher: 'Hinge Health', url: 'https://www.hingehealth.com/resources/articles/bicep-stretch/' },
+    ],
+  },
+  {
+    id: 'overhead-triceps', name: 'Overhead triceps stretch',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
+    steps: [
+      'Stand or sit tall.',
+      'Raise one arm overhead and bend the elbow, so your hand reaches down behind your neck.',
+      'Hold that elbow with your other hand.',
+      'Gently draw the elbow back and toward your head until you feel a stretch, and hold.',
+      'Let go slowly and change sides.',
+    ],
+    feel: 'Along the back of your upper arm, sometimes down to the armpit.',
+    tips: ['Keep your ribs down. Arching your back only looks like more stretch.', 'Keep your head up rather than pushing it forward.', 'If you cannot reach your elbow, push it back with your hand from in front.'],
+    avoid: 'Do not pull on your neck. Stop if you feel a pinch at the top of your shoulder.',
+    video: { id: 'Uvk1Y8O1_yM', title: 'Tricep Stretch', by: 'Baptist Health' },
+    sources: [
+      { title: 'Triceps stretch', publisher: 'ColumbiaDoctors', url: 'https://www.columbiadoctors.org/health-library/multimedia/triceps-stretch/' },
+      { title: 'Overhead Triceps Stretch', publisher: 'American Council on Exercise', url: 'https://www.acefitness.org/resources/everyone/exercise-library/174/overhead-triceps-stretch/' },
+      { title: 'Triceps stretch', publisher: 'MedlinePlus, U.S. National Library of Medicine', url: 'https://medlineplus.gov/ency/imagepages/19488.htm' },
+    ],
+  },
+  {
+    id: 'wrist-back', name: 'Wrist-back forearm stretch',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing',
+    steps: [
+      'Hold your arm out in front of you with the palm facing up.',
+      'Straighten your elbow without locking it.',
+      'Take hold of the fingers with your other hand.',
+      'Gently pull the hand and fingers down and back toward you until you feel a stretch, and hold.',
+      'Let go slowly and change sides.',
+    ],
+    feel: 'Along the palm side of your forearm.',
+    tips: ['Too strong? Bend your elbow a little.', 'You can also do it with your fingers pointing up, as if saying "stop".', 'Keep your shoulder relaxed.'],
+    avoid: 'Do not yank on your fingers. Stop if your hand or fingers tingle or go numb.',
+    video: { id: 'RRM63cEPGa8', title: 'Wrist Flexor Stretch', by: 'Merck Manuals' },
+    sources: [
+      { title: 'Wrist flexor stretch', publisher: 'ColumbiaDoctors', url: 'https://www.columbiadoctors.org/health-library/multimedia/wrist-flexor-stretch/' },
+      { title: 'Wrist Flexor Stretch', publisher: 'MSD Manual', url: 'https://www.msdmanuals.com/professional/multimedia/video/wrist-flexor-stretch' },
+      orthoElbow,
+    ],
+  },
+  {
+    id: 'wrist-down', name: 'Wrist-down forearm stretch',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing',
+    steps: [
+      'Hold your arm out in front of you with the palm facing down.',
+      'Straighten your elbow without locking it.',
+      'Let your hand drop so your fingers point to the floor.',
+      'With your other hand, gently pull the back of the hand toward you until you feel a stretch, and hold.',
+      'Let go slowly and change sides.',
+    ],
+    feel: 'Along the back and outer side of your forearm, up toward the elbow.',
+    tips: ['Too strong? Bend your elbow a little.', 'For more, tip the hand slightly toward the little finger.', 'Keep your shoulder relaxed.'],
+    avoid: 'Do not push through pain at the wrist or the outside of the elbow. Stop if your hand tingles or goes numb.',
+    video: { id: 'DPyY_Gg9r0w', title: 'Wrist Extensor Stretch', by: 'Merck Manuals' },
+    sources: [
+      { title: 'Wrist extensor stretch', publisher: 'ColumbiaDoctors', url: 'https://www.columbiadoctors.org/health-library/multimedia/wrist-extensor-stretch/' },
+      orthoElbow,
+      summitHand,
+      { title: 'Brachioradialis: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/brachioradialis-stretching/' },
+    ],
+  },
+  {
+    id: 'palm-up-turn', name: 'Palm-up forearm turn',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
+    steps: [
+      'Sit or stand with your elbow bent and tucked against your side.',
+      'Turn your palm up as far as it goes on its own.',
+      'Hold that forearm just above the wrist with your other hand.',
+      'Gently turn the forearm a little further until you feel a stretch, and hold.',
+      'Let it turn back slowly and change sides.',
+    ],
+    feel: 'On the palm side of your forearm. It is a mild stretch.',
+    tips: ['Turn the forearm, not the hand. Twisting the hand strains the wrist.', 'Keep your elbow at your side so your shoulder does not do the turning.', 'With the elbow bent you reach the muscle near the wrist. Straighten the elbow to reach the one near the elbow.'],
+    avoid: 'Do not force the turn. Stop if you feel sharp pain in the wrist or elbow, or if your hand tingles.',
+    video: { id: 'h1u7BCH3No4', title: 'Forearm Supination Stretch', by: 'SmartPTOnline' },
+    sources: [
+      forearmTurn,
+      { title: 'Pronator Teres: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/pronator-teres-stretching/' },
+    ],
+  },
+  {
+    id: 'palm-down-turn', name: 'Palm-down forearm turn',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
+    steps: [
+      'Sit or stand with your elbow bent and tucked against your side.',
+      'Turn your palm down as far as it goes on its own.',
+      'Hold that forearm just above the wrist with your other hand.',
+      'Gently turn the forearm a little further until you feel a stretch, and hold.',
+      'Let it turn back slowly and change sides.',
+    ],
+    feel: 'Deep in the upper forearm, just below the elbow. It is a mild stretch.',
+    tips: ['Turn the forearm, not the hand. Twisting the hand strains the wrist.', 'Keep your elbow at your side so your shoulder does not do the turning.', 'Many people feel very little here. That is fine, so do not push harder to find it.'],
+    avoid: 'Do not force the turn. Stop if you feel sharp pain in the wrist or elbow, or if your hand tingles.',
+    video: { id: 'RCz18k5DjLg', title: 'Forearm Pronation Stretch', by: 'SmartPTOnline' },
+    sources: [
+      forearmTurn,
+      { title: 'Assisted forearm pronation stretch', publisher: 'Physitrack', url: 'https://us.physitrack.com/home-exercise-video/assisted-forearm-pronation-stretch' },
+      { title: 'Supinator: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/supinator-stretching/' },
+    ],
+  },
+  {
+    id: 'thumb-tuck', name: 'Thumb-tuck wrist stretch',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing',
+    steps: [
+      'Hold your hand out as if to shake hands, thumb on top.',
+      'Bend your thumb across toward your palm.',
+      'With your other hand, gently guide the thumb and wrist down toward the floor.',
+      'Stop when you feel a stretch on the thumb side of your wrist, and hold.',
+      'Let go slowly and change sides.',
+    ],
+    feel: 'On the thumb side of your wrist and lower forearm.',
+    tips: ['Move very gently. A small tilt is enough.', 'Tip the hand straight down. Do not let the wrist curl in.', 'If it is too strong, leave the wrist straight and bend only the thumb.', 'The video tips the wrist without bending the thumb first. Bending the thumb is what reaches the thumb muscles.'],
+    avoid: 'If this gives sharp pain at the base of the thumb, stop. That can be a sign of an irritated tendon, which is worth having checked.',
+    video: { id: '8IWdPDfTBB0', title: 'Ulnar deviation stretch', by: 'Rehab My Patient' },
+    sources: [
+      { title: "De Quervain's Disease: Exercises", publisher: 'Kaiser Permanente', url: 'https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.de-quervains-disease-exercises.zp4388' },
+      { title: 'Abductor Pollicis Longus: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/abductor-pollicis-longus-stretching/' },
+    ],
+  },
+  {
+    id: 'thumb-web', name: 'Thumb web stretch',
+    hold: 'About 30 seconds', repeat: '3 times each side', need: 'Nothing. Warm water helps',
+    steps: [
+      'Warm your hands first, for example in warm water.',
+      'Rest one hand on a table. With your other hand, gently pinch the soft web between the thumb and first finger.',
+      'Massage that muscle slowly until it softens.',
+      'Keep the light pressure and move the thumb out, away from the first finger, until you feel a stretch.',
+      'Hold, relax and change hands.',
+    ],
+    feel: 'In the web between your thumb and first finger, and into the pad of the thumb.',
+    tips: ['Open the thumb from its base near the wrist, not from its tip.', 'Another way is to press the web of one hand into the web of the other, and hold.', 'The video also clips a small kitchen clip onto the web. You can skip that.'],
+    avoid: 'Do not pull on the tip of the thumb. Stop if the joint at the base of the thumb hurts.',
+    video: { id: 'QeMsjtEcpvc', title: 'Adductor Pollicis 1st webspace stretch', by: 'Lisa Michael' },
+    sources: [
+      { title: 'Exercises for Thumb Osteoarthritis', publisher: "St George's University Hospitals NHS Foundation Trust", url: 'https://www.stgeorges.nhs.uk/wp-content/uploads/2021/09/OA-thumb-exercises.pdf' },
+      vchHand,
+      { title: 'Adductor Pollicis: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/adductor-pollicis-stretching/' },
+    ],
+  },
+  {
+    id: 'finger-hook', name: 'Finger hook stretch',
+    hold: 'A few seconds', repeat: '5 to 10 times each hand', need: 'Nothing. A table for the last step',
+    steps: [
+      'Hold your hand up with the wrist and fingers straight.',
+      'Keep the big knuckles straight and curl only the ends of your fingers, making a hook.',
+      'With your other hand, gently press the fingers further into the hook. Hold, then straighten.',
+      'Next, lay your hand flat on a table and spread your fingers wide.',
+      'Gently draw each finger a little further from the middle finger, then relax.',
+    ],
+    feel: 'In the palm and between the hand bones. It is a mild stretch.',
+    tips: ['The big knuckles must stay straight. Once they bend, the stretch is gone.', 'Warm your hands first if they are stiff.', 'The video shows only the hook, not the finger spread.'],
+    avoid: 'Do not force a stiff or swollen finger. Stop if a joint hurts.',
+    video: { id: 'P3RlSdDiM0o', title: 'How to Stretch for Intrinsic Tightness', by: 'Treatment2Go' },
+    sources: [
+      summitHand,
+      vchHand,
+      { title: 'Intrinsic hand muscle exercises', publisher: 'Royal Berkshire NHS Foundation Trust', url: 'https://royalberkshire.nhs.uk/media/xmbhozoq/intrinsic-hand-muscle-exercises_oct24.pdf' },
+      { title: 'Lumbricals Manus: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/lumbricals-manus-stretching/' },
+    ],
+  },
+  {
+    id: 'side-sitting-thigh', name: 'Side-sitting thigh stretch',
+    hold: 'About 30 seconds', repeat: '2 to 3 times each side', need: 'A mat or carpet',
+    steps: [
+      'Sit on the floor with your knees bent and feet flat.',
+      'Let the knee on the side you want to stretch drop inward, and bring that foot out beside your hip.',
+      'Let the other knee fall outward and bring its foot across in front of you.',
+      'Lean back and away from the leg you are stretching, onto your hand or forearm.',
+      'Press that knee gently toward the floor, push your hips slightly forward, and hold.',
+    ],
+    feel: 'Down the front and side of the thigh of the back leg.',
+    tips: ['Start leaning on your hand. Go down to your forearm only if that is easy.', 'Keep your hips on the floor. Sit on a cushion if they lift.', 'Move into it slowly, because it bends and turns the knee.'],
+    avoid: 'Stop if you feel pain in either knee. Skip it if you have a knee injury or a hip or knee replacement, unless your clinician says it is fine.',
+    video: { id: 'PpEQkIFteyY', title: 'Sartorius Muscle Stretch', by: 'Richard Knight' },
+    sources: [
+      { title: 'Sartorius stretch in side sitting', publisher: 'Physitrack', url: 'https://us.physitrack.com/home-exercise-video/sartorius-stretch-in-side-sitting' },
+      { title: 'How to Stretch the Sartorius Muscle', publisher: 'Kinetic Revolution', url: 'https://kinetic-revolution.com/sartorius-stretch-for-runners' },
+      mayo,
+    ],
+  },
+  {
+    id: 'kneeling-shin', name: 'Kneeling shin stretch',
+    hold: '30 to 60 seconds', repeat: '2 to 3 times', need: 'A mat or folded towel',
+    steps: [
+      'Kneel on something soft with the tops of your feet flat on the floor.',
+      'Slowly sit back onto your heels.',
+      'If you feel a stretch along your shins, stay there and hold.',
+      'For more, put your hands on the floor and lift your knees slightly.',
+      'Lower your knees and come up slowly.',
+    ],
+    feel: 'Along the front of your shins and over the front of the ankles.',
+    tips: ['Point your feet straight back, not out to the sides.', 'Put a cushion between your heels and buttocks if you cannot sit all the way down.', 'A rolled towel under the front of the ankles takes pressure off them.'],
+    avoid: 'Skip it if kneeling hurts your knees, or if you recently sprained an ankle. See a clinician about shin pain that is sharp, in one small spot, or still there at rest.',
+    video: { id: 'wLnYZRHLhnY', title: 'Anterior Tibialis Stretch Kneeling', by: 'Ask Doctor Jo' },
+    sources: [
+      { title: 'Tibialis anterior stretch', publisher: 'Physitrack', url: 'https://ca.physitrack.com/home-exercise-video/tibialis-anterior-stretch-1' },
+      { title: '7 Shin Splint Stretches for Recovery and Prevention', publisher: 'Healthline', url: 'https://www.healthline.com/health/shin-splint-stretches' },
+    ],
+  },
+  {
+    id: 'toe-point', name: 'Toes-down stretch',
+    hold: '30 to 60 seconds', repeat: '5 times each foot', need: 'A chair',
+    steps: [
+      'Sit on a chair and rest one ankle on your other knee.',
+      'Steady the heel or ankle with one hand.',
+      'Hold your toes with your other hand and gently bend them down, toward the sole.',
+      'Keep pressing until the whole foot points and you feel a stretch along the top, and hold.',
+      'Let go slowly and change feet.',
+    ],
+    feel: 'Along the top of your foot, sometimes up the front of the shin.',
+    tips: ['Hold the toes close to where they join the foot, not by the tips.', 'Bend all the toes together, then try the big toe on its own.', 'If you get a cramp in the arch, let go and wait for it to pass.'],
+    avoid: 'Do not force a stiff or sore toe joint. Stop if you feel sharp pain or numbness on top of the foot.',
+    video: { id: 'h2kaEOd3GcI', title: 'Toe Extensor Stretch with Dr Ray McClanahan', by: 'Correct Toes' },
+    sources: [
+      { title: 'Toe Extension (Flexibility)', publisher: 'UMass Memorial Health', url: 'https://www.ummhealth.org/health-library/toe-extension-flexibility' },
+      { title: 'Big-toe extensor stretch', publisher: 'ColumbiaDoctors', url: 'https://www.columbiadoctors.org/health-library/multimedia/big-toe-extensor-stretch/' },
+      { title: 'Extensor Digitorum Longus: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/extensor-digitorum-longus-stretching/' },
+      { title: 'Extensor Digitorum Brevis: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/extensor-digitorum-brevis-stretching/' },
+    ],
+  },
+  {
+    id: 'towel-ankle-turn', name: 'Towel ankle turn',
+    hold: '5 to 10 seconds', repeat: '10 times each side', need: 'A towel',
+    steps: [
+      'Sit on the floor with the leg you want to stretch straight out in front.',
+      'Loop a towel around the ball of that foot and hold both ends.',
+      'Pull your toes gently toward you.',
+      'Pull harder on the inner end of the towel, so the sole turns to face your other foot.',
+      'Hold, relax and change sides.',
+    ],
+    feel: 'Along the outside of your lower leg and ankle.',
+    tips: ['Turn the foot, not the whole leg. Your kneecap keeps pointing up.', 'No towel? Cross that ankle over your other knee and tilt the sole up with your hand.', 'Pull slowly. The ankle turns in more easily than you expect.'],
+    avoid: 'This is the direction in which ankles usually sprain. Skip it if you have a recent sprain or your ankle gives way, and stop if it hurts.',
+    video: { id: '95bsjAc75pg', title: 'Improve your ankle inversion with a towel', by: 'Rehab My Patient' },
+    sources: [
+      { title: 'Seated Ankle Inversion Stretch with Towel', publisher: 'East Carolina University Physical Therapy Clinic', url: 'https://sites.ecu.edu/ecuphysicaltherapyclinic/foot-and-ankle-pictures/seated-ankle-inversion-stretch-with-towel/' },
+      { title: 'Exercise Program for Peroneal Tendonitis', publisher: 'UMass Memorial Health', url: 'https://www.ummhealth.org/health-library/exercise-program-for-peroneal-tendonitis' },
+      { title: 'Fibularis Longus: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/fibularis-longus-stretching/' },
+    ],
+  },
+  {
+    id: 'toe-pull-back', name: 'Toe pull-back stretch',
+    hold: '15 to 30 seconds', repeat: '2 to 4 times each foot', need: 'A chair',
+    steps: [
+      'Sit on a chair and rest one ankle on your other knee.',
+      'Hold all your toes with one hand.',
+      'Gently pull them back toward your shin until you feel a stretch under the foot.',
+      'Hold. You can rub the arch with your other thumb at the same time.',
+      'Let go slowly and change feet.',
+    ],
+    feel: 'Along the arch, from the heel to the ball of the foot.',
+    tips: ['Hold the toes at their base, not by the tips.', 'Bend the ankle back as well to feel it more.', 'If your heel is sore in the morning, do it before your first steps.'],
+    avoid: 'Do not force a stiff big toe. See a clinician if your heel or arch pain lasts more than a few weeks.',
+    video: { id: 'XYI0M3leMeg', title: 'Plantar Fascia Stretch', by: 'Rehab My Patient' },
+    sources: [
+      { title: 'Plantar fascia stretch', publisher: 'ColumbiaDoctors', url: 'https://www.columbiadoctors.org/health-library/multimedia/plantar-fascia-stretch/' },
+      { title: '3 Simple Steps to Beat Plantar Fasciitis Heel Pain', publisher: 'Yale Medicine', url: 'https://www.yalemedicine.org/news/steps-to-beat-plantar-fasciitis-heel-pain' },
+      { title: 'Flexor Digitorum Brevis: Stretching', publisher: 'Learn Muscles', url: 'https://learnmuscles.com/glossary/flexor-digitorum-brevis-stretching/' },
+    ],
   },
 ];
 export const stretchById = new Map(stretches.map((s) => [s.id, s]));

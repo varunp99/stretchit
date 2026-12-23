@@ -37,6 +37,7 @@ function Model({ depth, colors, quiet, onHover, onPick }: ModelProps) {
   const camera = useThree((s) => s.camera);
   const invalidate = useThree((s) => s.invalidate);
   const down = useRef(false);
+  const touch = useRef(false); // from the press, because not every browser says what kind of pointer made a click
   const parts = useMemo(() => {
     scene.updateMatrixWorld(true);
     const out: { name: string; geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; layer: number }[] = [];
@@ -54,7 +55,7 @@ function Model({ depth, colors, quiet, onHover, onPick }: ModelProps) {
 
   const hoverKey = (e: ThreeEvent<PointerEvent | MouseEvent>) => (e.object.name.includes('__') ? e.object.name : null);
   const interactive = onPick && {
-    onPointerDown: () => { down.current = true; },
+    onPointerDown: (e: ThreeEvent<PointerEvent>) => { down.current = true; touch.current = e.pointerType === 'touch'; },
     onPointerMove: (e: ThreeEvent<PointerEvent>) => {
       e.stopPropagation();
       if (!down.current && e.pointerType !== 'touch') onHover?.(hoverKey(e));
@@ -65,8 +66,7 @@ function Model({ depth, colors, quiet, onHover, onPick }: ModelProps) {
       const key = hoverKey(e);
       if (!key || e.delta > 5) return; // a drag is a rotation, not a choice
       const { id, side } = parseKey(key);
-      const touch = (e.nativeEvent as PointerEvent).pointerType === 'touch';
-      onPick({ key, touch, origin: { muscle: id, side: side as Side, azimuth: Math.atan2(camera.position.x - e.point.x, camera.position.z - e.point.z), point: e.point.toArray() as [number, number, number] } });
+      onPick({ key, touch: touch.current, origin: { muscle: id, side: side as Side, azimuth: Math.atan2(camera.position.x - e.point.x, camera.position.z - e.point.z), point: e.point.toArray() as [number, number, number] } });
     },
   };
 

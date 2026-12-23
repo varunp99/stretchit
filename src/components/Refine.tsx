@@ -44,7 +44,7 @@ export default function Refine({ origin, onMatches }: { origin: Origin; onMatche
 
   return (
     <details className="refine">
-      <summary>Not the right muscle? Describe why not</summary>
+      <summary>Not the right muscle?</summary>
       <form onSubmit={submit}>
         <label htmlFor="why">{result?.question ?? 'Where is the right one, compared with the highlighted muscle?'}</label>
         <textarea id="why" ref={box} rows={2} maxLength={500} value={text} onChange={(e) => setText(e.target.value)} placeholder="It's a bit to the left and feels deeper"

@@ -20,7 +20,8 @@ button{cursor:pointer}
 .panel.left{grid-area:left;border-right:1px solid var(--line)}
 .panel.right{grid-area:right;border-left:1px solid var(--line)}
 .mast{display:flex;justify-content:flex-end;align-items:baseline;gap:1rem}
-.mast h1{font-size:1.35rem}
+.mast a{color:var(--soft);font-size:.95rem}
+.mast h1{font-size:1.35rem;border-left:1px solid var(--line);padding-left:1rem}
 .readout h2{font-size:clamp(1.7rem,2.9vw,2.7rem);margin-bottom:.6rem;color:var(--blue)}
 .readout h2.idle{color:var(--ink);font-size:1.5rem}
 .readout .button{margin-top:.8rem}
@@ -67,10 +68,10 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
 .cols section{margin-top:2.2rem}
 .cols section h2{font-size:1.5rem;margin-bottom:.5rem}
 .note{margin-top:.6rem;color:var(--soft)}
-.dose{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;margin:1.2rem 0;padding:.9rem 0;border-block:1px solid var(--line)}
+.dose{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;margin:1.2rem 0 0;padding:.9rem 0;border-block:1px solid var(--line)}
 .dose dt{font-size:.88rem;color:var(--soft)}
 .dose dd{font-weight:600}
-.steps{padding-left:1.4rem;margin-bottom:1rem}
+.steps{padding-left:1.4rem;margin:.9rem 0 1rem}
 .steps li{margin-bottom:.55rem;padding-left:.3rem}
 .steps li::marker{font-weight:650;color:var(--blue)}
 .tips{padding-left:1.15rem}
@@ -99,7 +100,7 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
   .mast{display:contents}
   .mast h1,.search{grid-area:top;align-self:center}
   .explorer::before{content:"";grid-area:top;background:var(--paper);border-bottom:1px solid var(--line);height:4rem}
-  .mast h1{padding-left:1rem;justify-self:start}
+  .mast h1{border:0;justify-self:start}
   .mast a{grid-area:about;background:var(--paper);padding:0 1rem .7rem;text-align:right;font-size:.92rem}
   .search{justify-self:end;margin-right:1rem;width:min(13rem,54vw);z-index:2}
   .search label{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
