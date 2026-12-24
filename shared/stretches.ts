@@ -3,6 +3,8 @@ export interface Stretch {
   id: string;
   name: string;
   hold: string;
+  /** What the timer counts down from. Where the hold is a range that includes 30, this is 30. */
+  seconds: number;
   repeat: string;
   need: string;
   steps: string[];
@@ -27,7 +29,7 @@ const urgentBack = ' Get urgent help for back pain with numbness around the groi
 export const stretches: Stretch[] = [
   {
     id: 'ear-to-shoulder', name: 'Ear-to-shoulder tilt',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'A firm chair, or stand',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'A firm chair, or stand',
     steps: [
       'Sit or stand tall with your shoulders relaxed.',
       'Hold the chair seat or your thigh with the hand on the side you want to stretch, so that shoulder stays down.',
@@ -43,7 +45,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'nose-to-armpit', name: 'Nose-to-armpit stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'A firm chair, or stand',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'A firm chair, or stand',
     steps: [
       'Sit or stand tall with your shoulders relaxed.',
       'Tilt your head away from the side you want to stretch.',
@@ -62,7 +64,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'doorway-chest', name: 'Doorway chest stretch',
-    hold: 'About 15 seconds', repeat: '3 times', need: 'An open doorway',
+    hold: 'About 15 seconds', seconds: 15, repeat: '3 times', need: 'An open doorway',
     steps: [
       'Stand in an open doorway with your arms out to the sides and elbows bent to a right angle.',
       'Rest your palms and forearms on the frame.',
@@ -81,7 +83,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'cross-body-arm', name: 'Cross-body arm stretch',
-    hold: '30 seconds', repeat: '4 times each side', need: 'Nothing',
+    hold: '30 seconds', seconds: 30, repeat: '4 times each side', need: 'Nothing',
     steps: [
       'Stand or sit tall and relax your shoulders.',
       'Bring the arm you want to stretch across your chest.',
@@ -97,7 +99,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'childs-pose-reach', name: "Child's pose with side reach",
-    hold: '20 to 30 seconds', repeat: '2 to 3 times each side', need: 'A mat or carpet',
+    hold: '20 to 30 seconds', seconds: 30, repeat: '2 to 3 times each side', need: 'A mat or carpet',
     steps: [
       'Kneel on all fours, then sit your hips back toward your heels.',
       'Slide your arms forward and lower your chest toward the floor.',
@@ -116,7 +118,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'cobra', name: 'Cobra stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times', need: 'Floor space and a mat',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times', need: 'Floor space and a mat',
     steps: [
       'Lie on your front with your legs straight behind you.',
       'Rest on your forearms, with your elbows under your shoulders.',
@@ -137,7 +139,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'standing-side-bend', name: 'Standing side bend',
-    hold: '20 to 30 seconds', repeat: '2 to 5 times each side', need: 'Nothing. A chair if you prefer to sit',
+    hold: '20 to 30 seconds', seconds: 30, repeat: '2 to 5 times each side', need: 'Nothing. A chair if you prefer to sit',
     steps: [
       'Stand tall with your feet hip-width apart.',
       'Raise the arm on the side you want to stretch, and rest your other hand on your waist or thigh.',
@@ -160,7 +162,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'knees-to-chest', name: 'Knees-to-chest stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times', need: 'Floor space and a mat',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times', need: 'Floor space and a mat',
     steps: [
       'Lie on your back with your knees bent and your feet flat on the floor.',
       'Bring one knee toward your chest and hold it, then bring up the other.',
@@ -180,7 +182,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'lying-knee-roll', name: 'Lying knee roll',
-    hold: '10 to 30 seconds', repeat: '2 to 5 times each side', need: 'Floor space and a mat, or a bed',
+    hold: '10 to 30 seconds', seconds: 30, repeat: '2 to 5 times each side', need: 'Floor space and a mat, or a bed',
     steps: [
       'Lie on your back with your knees bent, feet flat and knees together.',
       'Rest your arms out to the sides.',
@@ -201,7 +203,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'kneeling-hip-flexor', name: 'Kneeling hip flexor stretch',
-    hold: 'About 30 seconds', repeat: '2 to 3 times each side', need: 'A folded towel or cushion',
+    hold: 'About 30 seconds', seconds: 30, repeat: '2 to 3 times each side', need: 'A folded towel or cushion',
     steps: [
       'Kneel on the side you want to stretch, with a folded towel under that knee.',
       'Place your other foot flat in front of you, knee bent.',
@@ -217,7 +219,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'standing-quad', name: 'Standing quad stretch',
-    hold: '30 to 60 seconds', repeat: '2 to 3 times each side', need: 'A wall or chair for balance',
+    hold: '30 to 60 seconds', seconds: 30, repeat: '2 to 3 times each side', need: 'A wall or chair for balance',
     steps: [
       'Hold a wall or the back of a chair for balance.',
       'Bend the knee of the leg you want to stretch and bring the heel toward your buttock.',
@@ -233,7 +235,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'lying-hamstring', name: 'Lying hamstring stretch',
-    hold: '30 to 60 seconds', repeat: '2 to 3 times each side', need: 'A towel or strap helps',
+    hold: '30 to 60 seconds', seconds: 30, repeat: '2 to 3 times each side', need: 'A towel or strap helps',
     steps: [
       'Lie on your back with both knees bent.',
       'Bring the knee of the leg you want to stretch toward your chest.',
@@ -249,7 +251,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'figure-four', name: 'Lying figure-four stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'A mat or carpet',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'A mat or carpet',
     steps: [
       'Lie on your back with both knees bent and feet flat.',
       'Rest the ankle of the side you want to stretch on the opposite knee.',
@@ -268,7 +270,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'butterfly', name: 'Butterfly stretch',
-    hold: '30 to 60 seconds', repeat: '2 to 3 times', need: 'A mat or carpet',
+    hold: '30 to 60 seconds', seconds: 30, repeat: '2 to 3 times', need: 'A mat or carpet',
     steps: [
       'Sit on the floor and bring the soles of your feet together.',
       'Let your knees drop out to the sides.',
@@ -287,7 +289,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'calf-straight-knee', name: 'Wall calf stretch, knee straight',
-    hold: '30 seconds', repeat: '4 times each side', need: 'A wall',
+    hold: '30 seconds', seconds: 30, repeat: '4 times each side', need: 'A wall',
     steps: [
       'Face a wall and rest your hands on it.',
       'Step the leg you want to stretch behind you, knee straight and toes pointing forward.',
@@ -303,7 +305,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'calf-bent-knee', name: 'Wall calf stretch, knee bent',
-    hold: '30 seconds', repeat: '4 times each side', need: 'A wall',
+    hold: '30 seconds', seconds: 30, repeat: '4 times each side', need: 'A wall',
     steps: [
       'Face a wall and rest your hands on it.',
       'Step the leg you want to stretch a short way behind you, toes pointing forward.',
@@ -319,7 +321,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'look-up-tilt', name: 'Look-up neck tilt',
-    hold: 'Up to 30 seconds', repeat: '4 to 6 times each side', need: 'A firm chair',
+    hold: 'Up to 30 seconds', seconds: 30, repeat: '4 to 6 times each side', need: 'A firm chair',
     steps: [
       'Sit tall with your shoulders relaxed.',
       'Put your opposite hand just below the collarbone on the side you want to stretch, and press down lightly to hold it still.',
@@ -339,7 +341,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'chin-tuck-nod', name: 'Chin tuck with a nod',
-    hold: 'About 3 slow breaths', repeat: '3 times', need: 'A firm chair',
+    hold: 'About 3 slow breaths', seconds: 15, repeat: '3 times', need: 'A firm chair',
     steps: [
       'Sit tall and look straight ahead.',
       'Draw your chin straight back, as if making a double chin.',
@@ -358,7 +360,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'upper-back-reach', name: 'Upper back reach',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times', need: 'Nothing. A chair if you prefer to sit',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times', need: 'Nothing. A chair if you prefer to sit',
     steps: [
       'Sit or stand tall.',
       'Raise your arms in front of you to about shoulder height and clasp your hands.',
@@ -378,7 +380,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'behind-back-pull', name: 'Behind-the-back arm pull',
-    hold: '20 to 30 seconds', repeat: 'As needed, with 30 to 60 seconds of rest between', need: 'Nothing',
+    hold: '20 to 30 seconds', seconds: 30, repeat: 'As needed, with 30 to 60 seconds of rest between', need: 'Nothing',
     steps: [
       'Stand or sit tall.',
       'Put the arm you want to stretch behind your back.',
@@ -399,7 +401,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'doorway-rotation', name: 'Doorway shoulder rotation',
-    hold: '5 seconds at first, building up to 30 to 60', repeat: '3 times each side', need: 'An open doorway',
+    hold: '5 seconds at first, building up to 30 to 60', seconds: 5, repeat: '3 times each side', need: 'An open doorway',
     steps: [
       'Stand in a doorway and bend your elbow to a right angle, tucked against your side.',
       'Place your palm on the door frame.',
@@ -418,7 +420,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'chair-turn', name: 'Seated chair turn',
-    hold: 'About 30 seconds', repeat: '3 times each side', need: 'A sturdy chair with a back',
+    hold: 'About 30 seconds', seconds: 30, repeat: '3 times each side', need: 'A sturdy chair with a back',
     steps: [
       'Sit sideways on a chair, with the side you want to stretch next to the chair back.',
       'Hang that arm over the back of the chair and hold on.',
@@ -437,7 +439,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'biceps-wall', name: 'Biceps wall stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'A wall',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'A wall',
     steps: [
       'Stand side-on to a wall, about an arm away.',
       'Reach your arm out and slightly behind you, and rest your palm on the wall. Start low, near hip height.',
@@ -456,7 +458,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'overhead-triceps', name: 'Overhead triceps stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
     steps: [
       'Stand or sit tall.',
       'Raise one arm overhead and bend the elbow, so your hand reaches down behind your neck.',
@@ -476,7 +478,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'wrist-back', name: 'Wrist-back forearm stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'Nothing',
     steps: [
       'Hold your arm out in front of you with the palm facing up.',
       'Straighten your elbow without locking it.',
@@ -496,7 +498,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'wrist-down', name: 'Wrist-down forearm stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'Nothing',
     steps: [
       'Hold your arm out in front of you with the palm facing down.',
       'Straighten your elbow without locking it.',
@@ -517,7 +519,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'palm-up-turn', name: 'Palm-up forearm turn',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
     steps: [
       'Sit or stand with your elbow bent and tucked against your side.',
       'Turn your palm up as far as it goes on its own.',
@@ -536,7 +538,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'palm-down-turn', name: 'Palm-down forearm turn',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'Nothing. A chair if you prefer to sit',
     steps: [
       'Sit or stand with your elbow bent and tucked against your side.',
       'Turn your palm down as far as it goes on its own.',
@@ -556,7 +558,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'thumb-tuck', name: 'Thumb-tuck wrist stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each side', need: 'Nothing',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each side', need: 'Nothing',
     steps: [
       'Hold your hand out as if to shake hands, thumb on top.',
       'Bend your thumb across toward your palm.',
@@ -575,7 +577,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'thumb-web', name: 'Thumb web stretch',
-    hold: 'About 30 seconds', repeat: '3 times each side', need: 'Nothing. Warm water helps',
+    hold: 'About 30 seconds', seconds: 30, repeat: '3 times each side', need: 'Nothing. Warm water helps',
     steps: [
       'Warm your hands first, for example in warm water.',
       'Rest one hand on a table. With your other hand, gently pinch the soft web between the thumb and first finger.',
@@ -595,7 +597,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'finger-hook', name: 'Finger hook stretch',
-    hold: 'A few seconds', repeat: '5 to 10 times each hand', need: 'Nothing. A table for the last step',
+    hold: 'A few seconds', seconds: 5, repeat: '5 to 10 times each hand', need: 'Nothing. A table for the last step',
     steps: [
       'Hold your hand up with the wrist and fingers straight.',
       'Keep the big knuckles straight and curl only the ends of your fingers, making a hook.',
@@ -616,7 +618,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'side-sitting-thigh', name: 'Side-sitting thigh stretch',
-    hold: 'About 30 seconds', repeat: '2 to 3 times each side', need: 'A mat or carpet',
+    hold: 'About 30 seconds', seconds: 30, repeat: '2 to 3 times each side', need: 'A mat or carpet',
     steps: [
       'Sit on the floor with your knees bent and feet flat.',
       'Let the knee on the side you want to stretch drop inward, and bring that foot out beside your hip.',
@@ -636,7 +638,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'kneeling-shin', name: 'Kneeling shin stretch',
-    hold: '30 to 60 seconds', repeat: '2 to 3 times', need: 'A mat or folded towel',
+    hold: '30 to 60 seconds', seconds: 30, repeat: '2 to 3 times', need: 'A mat or folded towel',
     steps: [
       'Kneel on something soft with the tops of your feet flat on the floor.',
       'Slowly sit back onto your heels.',
@@ -655,7 +657,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'toe-point', name: 'Toes-down stretch',
-    hold: '30 to 60 seconds', repeat: '5 times each foot', need: 'A chair',
+    hold: '30 to 60 seconds', seconds: 30, repeat: '5 times each foot', need: 'A chair',
     steps: [
       'Sit on a chair and rest one ankle on your other knee.',
       'Steady the heel or ankle with one hand.',
@@ -676,7 +678,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'towel-ankle-turn', name: 'Towel ankle turn',
-    hold: '5 to 10 seconds', repeat: '10 times each side', need: 'A towel',
+    hold: '5 to 10 seconds', seconds: 10, repeat: '10 times each side', need: 'A towel',
     steps: [
       'Sit on the floor with the leg you want to stretch straight out in front.',
       'Loop a towel around the ball of that foot and hold both ends.',
@@ -696,7 +698,7 @@ export const stretches: Stretch[] = [
   },
   {
     id: 'toe-pull-back', name: 'Toe pull-back stretch',
-    hold: '15 to 30 seconds', repeat: '2 to 4 times each foot', need: 'A chair',
+    hold: '15 to 30 seconds', seconds: 30, repeat: '2 to 4 times each foot', need: 'A chair',
     steps: [
       'Sit on a chair and rest one ankle on your other knee.',
       'Hold all your toes with one hand.',

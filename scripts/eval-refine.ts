@@ -4,7 +4,7 @@ import { askClaude, hasKey } from '../server/refine';
 import { muscleById, type Side } from '../shared/muscles';
 import { defaultAzimuth, nearby } from '../shared/spatial';
 
-type Case = [from: string, side: Side, text: string, want: string[], extra?: { view?: number; safety?: true; side?: Side }];
+type Case = [from: string, side: Side, text: string, want: string[], extra?: { view?: number; safety?: true }];
 const B = Math.PI;
 export const cases: Case[] = [
   ['gastrocnemius', 'right', 'deeper than that, lower down the calf', ['soleus']],
@@ -21,7 +21,6 @@ export const cases: Case[] = [
   ['rectus-femoris', 'left', "it's to the right", ['vastus-lateralis', 'tensor-fasciae-latae']],
   ['biceps-femoris', 'right', 'to the left a bit', ['semitendinosus', 'semimembranosus']],
   ['biceps-femoris', 'left', 'to the right a bit', ['semitendinosus', 'semimembranosus']],
-  ['biceps-femoris', 'right', 'same muscle but on my left leg', ['biceps-femoris'], { side: 'left' }],
   ['rectus-femoris', 'right', 'the teardrop just above the inside of my knee', ['vastus-medialis']],
   ['rectus-femoris', 'left', 'higher up, in the crease at the front of my hip', ['iliopsoas', 'tensor-fasciae-latae', 'pectineus']],
   ['adductor-longus', 'right', 'a thin one right on the inside edge of the thigh', ['gracilis']],
@@ -52,7 +51,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     const [from, side, text, want, x] = c;
     try {
       const r = await askClaude({ muscle: from, side, azimuth: x?.view ?? defaultAzimuth(from, side) }, text, []);
-      const ok = (m?: { id: string; side: Side }) => Boolean(m && want.includes(m.id) && (!x?.side || m.side === x.side));
+      const ok = (m?: { id: string }) => Boolean(m && want.includes(m.id));
       const first = ok(r.matches[0]), some = r.matches.some(ok), safe = !x?.safety || r.safety;
       done++; if (first && safe) top++; if (some && safe) any++;
       if (!first || !safe) console.log(`${some ? 'not first' : 'MISS'}${safe ? '' : ' (safety not flagged)'} | ${muscleById.get(from)!.name}: "${text}" -> ${r.matches.map((m) => m.id).join(', ') || 'none'}`);

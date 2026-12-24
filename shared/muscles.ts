@@ -47,7 +47,7 @@ export const muscles: Muscle[] = [
     'Inferior_head_of_lateral_pterygoid_muscle Superior_head_of_lateral_pterygoid_muscle Medial_pterygoid_muscle', 'jaw'),
   // Neck
   m('upper-trapezius', 'Upper trapezius', 1, 'back', ready('ear-to-shoulder'),
-    'Runs from the base of the skull down the side of the neck to the shoulder. It lifts the shoulder and tilts the head.', 'Descending_part_of_trapezius_muscle', 'traps, neck, shoulder top'),
+    'Runs from the base of the skull down the side of the neck to the shoulder. It lifts the shoulder and tilts the head.', 'Ascending_part_of_trapezius_muscle' /* the source model has the upper and lower names swapped */, 'traps, neck, shoulder top'),
   m('levator-scapulae', 'Levator scapulae', 2, 'back', ready('nose-to-armpit'),
     'A strap down the back corner of the neck to the top inner corner of the shoulder blade. It lifts the shoulder blade.', 'Levator_scapulae', 'neck, stiff neck'),
   m('sternocleidomastoid', 'Sternocleidomastoid', 1, 'front', ready('look-up-tilt'),
@@ -69,7 +69,7 @@ export const muscles: Muscle[] = [
     'Hyoglossus_muscle Genioglossus_muscle Palatopharyngeus_muscle Inferior_pharyngeal_constrictor Middle_pharyngeal_constrictor Superior_pharyngeal_constrictor Stylopharyngeus_muscle Oblique_part_of_cricothyroid_muscle Straight_part_of_cricothyroid_muscle Posterior_crico-arytenoid_muscle Lateral_crico-arytenoid_muscle Transverse_arytenoid_muscle', 'tongue, voice'),
   // Shoulder and upper back
   m('middle-lower-trapezius', 'Middle and lower trapezius', 1, 'back', ready('upper-back-reach', 'The trapezius lies over the rhomboids, so this stretch reaches both. To feel the lower part more, reach slightly upward.'),
-    'The flat diamond between and below the shoulder blades. It draws the shoulder blades back and down.', 'Transverse_part_of_trapezius_muscle Ascending_part_of_trapezius_muscle', 'traps, mid back'),
+    'The flat diamond between and below the shoulder blades. It draws the shoulder blades back and down.', 'Transverse_part_of_trapezius_muscle Descending_part_of_trapezius_muscle', 'traps, mid back'),
   m('rhomboids', 'Rhomboids', 2, 'back', ready('upper-back-reach'),
     'Between the spine and the shoulder blade, under the trapezius. They pull the shoulder blades together.', 'Rhomboid_major_muscle Rhomboid_minor_muscle', 'between shoulder blades'),
   m('deltoid-front', 'Front deltoid', 1, 'front', ready('doorway-chest', 'The front of the shoulder is lengthened along with the chest here. Keep the shoulder blades drawn back to feel it.'),
@@ -96,7 +96,7 @@ export const muscles: Muscle[] = [
     'Thin sheets on the back of the ribs, upper and lower.', 'Serratus_posterior_superior_muscle Serratus_posterior_inferior_muscle'),
   // Chest and trunk
   m('pectoralis-major', 'Pectoralis major', 1, 'front', ready('doorway-chest'),
-    'The large fan across the chest. It brings the arm forward and across the body.', 'Clavicular_head_of_pectoralis_major_muscle Sternocostal_head_of_pectoralis_major_muscle (Abdominal_part_of_pectoralis_major_muscle)', 'pecs, chest'),
+    'The large fan across the chest. It brings the arm forward and across the body.', 'Clavicular_head_of_pectoralis_major_muscle Sternocostal_head_of_pectoralis_major_muscle (Abdominal_part_of_pectoralis_major_muscle)', 'pecs, chest, breast, boob'),
   m('pectoralis-minor', 'Pectoralis minor', 2, 'front', ready('doorway-chest', 'For the pec minor, place the elbows a little higher than the shoulders and let the shoulder blades tip back.'),
     'Under the pec major, from the ribs to the front of the shoulder blade. It tips the shoulder forward.', 'Pectoralis_minor_muscle', 'pecs, chest'),
   m('subclavius', 'Subclavius', 3, 'front', none('It is a tiny muscle tucked under the collarbone with almost no travel to stretch.', 'pectoralis-minor'),
@@ -225,4 +225,3 @@ export const muscles: Muscle[] = [
 ];
 
 export const muscleById = new Map(muscles.map((x) => [x.id, x]));
-export const sideLabel: Record<Side, string> = { left: "Body's left", right: "Body's right", mid: '' };

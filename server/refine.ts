@@ -3,8 +3,7 @@ import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import type { Match, RefineResult } from '../shared/api';
 import { byLocation, RED_FLAGS } from '../shared/locate';
-import type { Side } from '../shared/muscles';
-import { directionsIn, parseKey, type Origin } from '../shared/spatial';
+import { directionsIn, type Origin } from '../shared/spatial';
 import { buildMessage, SYSTEM, type Turn } from './prompt';
 
 const Answer = z.object({
@@ -24,7 +23,7 @@ export function keepKnown(raw: { key: string; reason: string; confidence: Match[
   return raw
     .filter((x) => allowed.has(x.key) && !seen.has(x.key) && seen.add(x.key))
     .slice(0, 3)
-    .map((x) => { const { id, side } = parseKey(x.key); return { id, side: side as Side, reason: x.reason, confidence: x.confidence }; });
+    .map((x) => ({ id: x.key, reason: x.reason, confidence: x.confidence }));
 }
 
 /** Re-reads .env while no key is set, so pasting one in works without a restart. */
@@ -54,7 +53,7 @@ export async function askClaude(o: Origin, description: string, history: Turn[])
   const a = res.parsed_output;
   return {
     by: 'claude',
-    matches: keepKnown(a.matches, new Set(candidates.map((c) => c.key))),
+    matches: keepKnown(a.matches, new Set(candidates.map((c) => c.id))),
     question: a.question?.trim() || null,
     safety: a.safety || RED_FLAGS.test(description),
     notice: null,

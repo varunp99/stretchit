@@ -9,7 +9,7 @@ export function byLocation(o: Origin, dirs: Direction[], notice: string | null, 
   const layer = muscleById.get(o.muscle)!.layer;
   const matches: Match[] = rankByDirection(o, dirs).map((c) => {
     const where = describeOffset(c, layer);
-    return { id: c.id, side: c.side, confidence: 'medium', reason: `${where[0].toUpperCase()}${where.slice(1)} from where you clicked.` };
+    return { id: c.id, confidence: 'medium', reason: `${where[0].toUpperCase()}${where.slice(1)} from where you clicked.` };
   });
   return { by: 'location', matches, question: null, safety: RED_FLAGS.test(text), notice };
 }

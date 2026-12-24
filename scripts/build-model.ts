@@ -10,6 +10,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { muscles } from '../shared/muscles';
+import { breast, makeRig } from './rig';
 
 const g = globalThis as any;
 g.window ??= g;
@@ -56,12 +57,14 @@ const doc = new Document();
 const buffer = doc.createBuffer();
 const scene = doc.createScene('body');
 let tris = 0;
-function add(name: string, geo: THREE.BufferGeometry) {
+function add(name: string, geo: THREE.BufferGeometry, skin: { joints: Uint8Array; weights: Float32Array }) {
   tris += geo.index!.count / 3;
-  const acc = (type: 'VEC3' | 'SCALAR', array: any) => doc.createAccessor().setType(type).setArray(array).setBuffer(buffer);
+  const acc = (type: 'VEC3' | 'VEC4' | 'SCALAR', array: any) => doc.createAccessor().setType(type).setArray(array).setBuffer(buffer);
   const prim = doc.createPrimitive()
     .setAttribute('POSITION', acc('VEC3', new Float32Array(geo.attributes.position.array)))
     .setAttribute('NORMAL', acc('VEC3', new Float32Array(geo.attributes.normal.array)))
+    .setAttribute('JOINTS_0', acc('VEC4', skin.joints))
+    .setAttribute('WEIGHTS_0', acc('VEC4', skin.weights))
     .setIndices(acc('SCALAR', new Uint32Array(geo.index!.array)));
   scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim)));
 }
@@ -144,18 +147,6 @@ for (const id of ['external-oblique', 'internal-oblique', 'transversus-abdominis
   }));
 }
 
-const points: Record<string, number[][]> = {};
-let seed = 1;
-const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; // repeatable builds
-for (const [key, geos] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
-  const geo = simplify(geos, 0.22, 700, 0.004);
-  add(key, geo);
-  const sampler = (new MeshSurfaceSampler(new THREE.Mesh(geo)) as any).setRandomGenerator(rand).build();
-  const v = new THREE.Vector3();
-  points[key] = Array.from({ length: 140 }, () => { sampler.sample(v); return v.toArray().map((n) => +n.toFixed(3)); });
-}
-add('tissue', simplify(tissue, 0.2, 1500, 0.004));
-
 // Skeleton: drop text-label anchors (…j / …i), and muscle attachment patches.
 const bones = load('SkeletalSystem100.fbx').filter(({ name, geo }) => {
   if (/[ji]$/.test(name) || geo.attributes.position.count / 3 < 60) return false;
@@ -163,12 +154,33 @@ const bones = load('SkeletalSystem100.fbx').filter(({ name, geo }) => {
   if (attach && [...bases].some((b) => b === attach[1] || b.replace(/_muscles?$/, '') === attach[1])) return false;
   return !/muscle|Incus|Malleus|Stapes/.test(name);
 });
-add('skeleton', simplify(bones.map((b) => b.geo), 0.14, 20000, 0.002));
+const rig = makeRig(bones);
+
+const points: Record<string, number[][]> = {};
+let seed = 1;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; // repeatable builds
+for (const [key, geos] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
+  const geo = simplify(geos, 0.22, 700, 0.004);
+  const [id, side] = key.split('__');
+  add(key, geo, rig.muscle(id, side, geo));
+  const sampler = (new MeshSurfaceSampler(new THREE.Mesh(geo)) as any).setRandomGenerator(rand).build();
+  const v = new THREE.Vector3();
+  points[key] = Array.from({ length: 140 }, () => { sampler.sample(v); return v.toArray().map((n) => +n.toFixed(3)); });
+}
+const bands = simplify(tissue, 0.2, 1500, 0.004);
+add('tissue', bands, rig.tissue(bands));
+const chest = ['pectoralis-major', 'serratus-anterior', 'external-oblique', 'rectus-abdominis', 'intercostals'].flatMap((id) => [`${id}__left`, `${id}__right`]).flatMap((k) => groups.get(k)!);
+for (const [side, s] of [['left', 1], ['right', -1]] as const) { const geo = breast(s, chest); add(`breast__${side}`, geo, rig.muscle('breast', side, geo)); }
+
+const frame = simplify(bones.map((b) => b.geo), 0.14, 20000, 0.002);
+add('skeleton', frame, rig.skeleton(frame));
 
 await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
 fs.mkdirSync('public/models', { recursive: true });
 await io.write('public/models/body.glb', doc);
 fs.writeFileSync('shared/surface-points.json', JSON.stringify(points));
+fs.writeFileSync('shared/rig.json', `${JSON.stringify(rig.joints)}\n`);
 console.log(`${groups.size} muscle meshes, ${bones.length} bones, ${Math.round(tris)} triangles, ${(fs.statSync('public/models/body.glb').size / 1e6).toFixed(1)} MB`);
 console.log('Left out:', [...new Set(skipped)].filter((s) => !/bursa|sheath|fascia|retinac|septum|Cross_Section|aponeurosis|ligament/i.test(s)).join(', '));
+if (process.argv.includes('--bones')) for (const [k, v] of Object.entries(rig.report())) console.log(k, v.length, v.join(' '));

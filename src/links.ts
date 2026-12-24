@@ -1,20 +1,18 @@
-import type { Side } from '../shared/muscles';
-import { defaultAzimuth, resolveSide, surfacePoint, type Origin } from '../shared/spatial';
+import { defaultAzimuth, resolveSide, type Origin } from '../shared/spatial';
 
-export function muscleUrl(o: Origin) {
-  const q = new URLSearchParams({ side: o.side, view: o.azimuth.toFixed(2) });
-  if (o.point) q.set('at', o.point.map((n) => n.toFixed(3)).join(','));
-  return `${import.meta.env.BASE_URL}muscle/${o.muscle}?${q}`;
-}
-export function readOrigin(id: string, q: URLSearchParams): Origin {
-  const side = resolveSide(id, q.get('side'));
-  const view = Number(q.get('view') ?? NaN);
-  const at = q.get('at')?.split(',').map(Number);
+/** One address per pair of muscles. */
+export const musclePath = (id: string) => `/muscle/${id}`;
+/** The same address for a plain link that opens in a new tab. */
+export const muscleHref = (id: string) => `${import.meta.env.BASE_URL}muscle/${id}`;
+
+/** The spot that was clicked travels in the browser's history, so the address stays clean and Back still works. */
+export function readOrigin(id: string, state: unknown): Origin {
+  const s = (state ?? {}) as Partial<Origin>;
+  const side = resolveSide(id, s.muscle === id ? s.side ?? null : null);
+  const at = s.muscle === id ? s.point : undefined;
   return {
     muscle: id, side,
-    azimuth: Number.isFinite(view) && Math.abs(view) <= 7 ? view : defaultAzimuth(id, side),
-    point: at?.length === 3 && at.every((n) => Number.isFinite(n) && Math.abs(n) < 2) ? (at as [number, number, number]) : undefined,
+    azimuth: s.muscle === id && Number.isFinite(s.azimuth) ? s.azimuth! : defaultAzimuth(id, side),
+    point: at?.length === 3 && at.every((n) => Number.isFinite(n) && Math.abs(n) < 2) ? at : undefined,
   };
 }
-/** Link to a muscle that was not clicked, seen from its most useful angle. */
-export const plainUrl = (id: string, side: Side) => muscleUrl({ muscle: id, side, azimuth: defaultAzimuth(id, side), point: surfacePoint(id, side) });

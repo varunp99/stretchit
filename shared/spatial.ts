@@ -8,7 +8,7 @@ export type Direction = 'left' | 'right' | 'up' | 'down' | 'deeper' | 'shallower
 
 export interface Origin { muscle: string; side: Side; azimuth: number; point?: V3 }
 export interface Candidate {
-  key: string; id: string; side: Side; layer: number;
+  id: string; layer: number;
   distance: number;      // cm, click to nearest part of the muscle
   screenRight: number;   // cm, + = right on the user's screen
   up: number;            // cm, + = higher
@@ -53,15 +53,17 @@ const sameLimb = (a: string, b: string) => {
 export function nearby(o: Origin, limit = 24, radius = 0.16): Candidate[] {
   const from = o.point ?? surfacePoint(o.muscle, o.side);
   const c = Math.cos(o.azimuth), s = Math.sin(o.azimuth);
-  const mirror = o.side === 'mid' ? '' : keyOf(o.muscle, o.side === 'left' ? 'right' : 'left');
   const list: Candidate[] = [];
-  for (const mu of muscles) for (const side of ['left', 'right', 'mid'] as Side[]) {
-    const key = keyOf(mu.id, side);
-    const pts = points[key];
-    if (!pts || key === keyOf(o.muscle, o.side)) continue;
-    const near = Math.min(...pts.map((p) => dist(p, from)));
-    if (near > radius && key !== mirror) continue;
-    if (!sameLimb(o.muscle, mu.id)) continue;
+  for (const mu of muscles) {
+    if (mu.id === o.muscle || !sameLimb(o.muscle, mu.id)) continue;
+    // Left and right share a page, so each muscle is offered once, from its nearer side.
+    let pts: V3[] = [], near = Infinity;
+    for (const side of ['left', 'right', 'mid'] as Side[]) {
+      const p = points[keyOf(mu.id, side)];
+      const d = p ? Math.min(...p.map((q) => dist(q, from))) : Infinity;
+      if (d < near) { near = d; pts = p; }
+    }
+    if (near > radius) continue;
     // Direction to the part close to the click that faces the viewer: a long muscle is not judged
     // by its far end, nor one that wraps around a limb by its hidden side.
     const depthOf = (p: V3) => -(p[0] * s + p[2] * c);
@@ -70,15 +72,12 @@ export function nearby(o: Origin, limit = 24, radius = 0.16): Candidate[] {
     const d = [0, 1, 2].map((i) => (local.reduce((a, p) => a + p[i], 0) / local.length - from[i]) * 100);
     const r1 = (n: number) => Math.round(n * 10) / 10;
     list.push({
-      key, id: mu.id, side, layer: mu.layer, distance: r1(near * 100),
+      id: mu.id, layer: mu.layer, distance: r1(near * 100),
       screenRight: r1(d[0] * c - d[2] * s), up: r1(d[1]), behind: r1(-(d[0] * s + d[2] * c)), bodyLeft: r1(d[0]),
     });
   }
   list.sort((a, b) => a.distance - b.distance);
-  const cut = list.slice(0, limit);
-  const twin = list.find((x) => x.key === mirror);
-  if (twin && !cut.includes(twin)) cut.push(twin);
-  return cut;
+  return list.slice(0, limit);
 }
 
 const along: Record<Direction, (c: Candidate, fromLayer: number) => number> = {
@@ -91,7 +90,6 @@ export function rankByDirection(o: Origin, dirs: Direction[], n = 3): Candidate[
   const layer = muscleById.get(o.muscle)!.layer;
   const depth = dirs.includes('deeper') || dirs.includes('shallower');
   return nearby(o)
-    .filter((c) => c.id !== o.muscle)
     .filter((c) => !(dirs.includes('deeper') && layer < 3 && c.layer <= layer) && !(dirs.includes('shallower') && layer > 1 && c.layer >= layer))
     .map((c) => {
       const moves = dirs.map((d) => along[d](c, layer));

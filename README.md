@@ -15,7 +15,7 @@ Open http://127.0.0.1:5173. For written descriptions in "Not the right muscle?",
 | --- | --- |
 | `npm run build:pages` | Builds the version for GitHub Pages into `dist-pages` |
 | `npm test` | Checks the catalogue, left/right logic and answer filtering |
-| `npm run eval` | Scores the prompt on 31 descriptions with known answers. Uses the API key, one paid request each |
+| `npm run eval` | Scores the prompt on 30 descriptions with known answers. Uses the API key, one paid request each |
 | `npm run check-links` | Confirms that sources and videos still exist |
 | `npm run model` | Rebuilds the 3D model from `assets-src/z-anatomy/*.fbx` (75 MB, not in the repository; get them from Z-Anatomy) |
 
@@ -33,12 +33,19 @@ The published site has no server, so "Not the right muscle?" matches direction w
 
 - `shared/muscles.ts`: every muscle, its layer, and which stretch it uses
 - `shared/stretches.ts`: steps, tips, video and sources
+- `shared/female.ts`: the "For women" notes and their sources
+- `src/body/moves.ts`: the animated stretches, written for the right side and mirrored for the left
+- `src/body/pose.ts`: turns a pose into joint positions
+- `src/body/props.ts`: the mat, walls, door frames and chairs
+- `src/pips.ts`: the timer sounds
+- `src/body/model.ts`: loads the body and reshapes it for the female version
+- `scripts/rig.ts`: joints, how each muscle follows them, and the breast tissue
 - `shared/spatial.ts`: which muscles are near a click, and in which direction on screen
 - `shared/locate.ts`: matching by position, without Claude
 - `server/prompt.ts`: the prompt sent to Claude
 - `scripts/eval-refine.ts`: the prompt test cases
 
-To add a stretch, add it to `shared/stretches.ts`, then change the muscle's status in `shared/muscles.ts` from `planned()` to `ready('your-stretch-id')`.
+To add a stretch, add it to `shared/stretches.ts`, then change the muscle's status in `shared/muscles.ts` from `planned()` to `ready('your-stretch-id')`. To animate it, add an entry with the same id to `src/body/moves.ts`.
 
 ## Credits
 

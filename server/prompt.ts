@@ -16,6 +16,7 @@ How to choose:
 - Weigh location first, then depth, then what they say about movement or sensation (for example "hurts when I lift my heel").
 - Prefer the nearest muscle that fits. "A bit to the left" means the next one over, not the furthest one on the left.
 - If they name a muscle or body part, trust that over the direction.
+- Each candidate stands for that muscle on both sides of the body. The muscle they clicked is not in the list, on either side.
 - Return up to 3 matches, best first. Return fewer when only one or two really fit, and none when nothing does.
 - When two or more readings fit equally well, still return your best matches and also ask one short question that would separate them. Otherwise the question is null.
 
@@ -30,7 +31,7 @@ const row = (c: Candidate) => {
   const mu = muscleById.get(c.id)!;
   const across = c.screenRight >= 0 ? `right ${c.screenRight}` : `left ${-c.screenRight}`;
   const vert = c.up >= 0 ? `up ${c.up}` : `down ${-c.up}`;
-  return `${c.key} | ${mu.name}${mu.aka.length ? ` (${mu.aka.join(', ')})` : ''} | screen: ${across}, ${vert} | body_left ${n(c.bodyLeft)} | layer ${c.layer} | gap ${c.distance} | ${mu.about}`;
+  return `${c.id} | ${mu.name}${mu.aka.length ? ` (${mu.aka.join(', ')})` : ''} | screen: ${across}, ${vert} | body_left ${n(c.bodyLeft)} | layer ${c.layer} | gap ${c.distance} | ${mu.about}`;
 };
 
 export function viewName(azimuth: number) {

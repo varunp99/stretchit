@@ -1,9 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react';
 import type { Match, RefineResult } from '../../shared/api';
 import { locate } from '../../shared/locate';
-import { muscleById, sideLabel } from '../../shared/muscles';
-import { keyOf, type Direction, type Origin } from '../../shared/spatial';
-import { plainUrl } from '../links';
+import { muscleById } from '../../shared/muscles';
+import { type Direction, type Origin } from '../../shared/spatial';
+import { muscleHref } from '../links';
 
 export const matchColors = ['#1d49c9', '#08795a', '#a8530a'];
 const buttons: [Direction, string][] = [['left', 'Left'], ['right', 'Right'], ['up', 'Higher'], ['down', 'Lower'], ['deeper', 'Deeper'], ['shallower', 'Closer to the skin']];
@@ -17,7 +17,7 @@ async function ask(origin: Origin, body: { description?: string; direction?: Dir
   return res.json();
 }
 
-export default function Refine({ origin, onMatches }: { origin: Origin; onMatches: (keys: string[]) => void }) {
+export default function Refine({ origin, onMatches }: { origin: Origin; onMatches: (ids: string[]) => void }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -33,7 +33,7 @@ export default function Refine({ origin, onMatches }: { origin: Origin; onMatche
       const data = await ask(origin, body, history);
       if (id !== run.current) return;
       setResult(data);
-      onMatches(data.matches.map((m) => keyOf(m.id, m.side)));
+      onMatches(data.matches.map((m) => m.id));
       if (body.description && data.question) { setHistory((h) => [...h, { description: body.description!, question: data.question! }].slice(-4)); setText(''); box.current?.focus(); }
       else setHistory([]);
     } catch {
@@ -69,7 +69,7 @@ function Results({ r }: { r: RefineResult }) {
       {r.safety && <p className="safety"><strong>Check this with a professional first.</strong> Numbness, weakness, swelling, severe pain or a recent injury can need more than a stretch. For chest pain or sudden severe symptoms, call your local emergency number.</p>}
       {r.notice && <p className="notice">{r.notice}</p>}
       {r.matches.length ? (
-        <ol className="matches">{r.matches.map((m, i) => <Card key={keyOf(m.id, m.side)} m={m} color={matchColors[i]} />)}</ol>
+        <ol className="matches">{r.matches.map((m, i) => <Card key={m.id} m={m} color={matchColors[i]} />)}</ol>
       ) : !r.notice && <p className="notice">No muscle on the model fits that. Try naming a landmark, such as "closer to the spine" or "just above the knee".</p>}
     </>
   );
@@ -78,9 +78,8 @@ function Card({ m, color }: { m: Match; color: string }) {
   const mu = muscleById.get(m.id)!;
   return (
     <li>
-      <a href={plainUrl(m.id, m.side)} target="_blank" rel="noopener" style={{ ['--c' as string]: color }}>
+      <a href={muscleHref(m.id)} target="_blank" rel="noopener" style={{ ['--c' as string]: color }}>
         <strong>{mu.name}</strong>
-        {sideLabel[m.side] && <em>{sideLabel[m.side]}</em>}
         <span>{m.reason}</span>
         <small>{mu.status.kind === 'ready' ? 'Open stretch in a new tab' : 'Open muscle in a new tab'}</small>
       </a>
