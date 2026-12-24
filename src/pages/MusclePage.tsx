@@ -13,7 +13,6 @@ import { musclePath, readOrigin } from '../links';
 import { useSex } from '../sex';
 
 const BEFORE = '#5b6b6e'; // the first muscle, once other suggestions are lit up
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function MusclePage() {
   const { id = '' } = useParams();
@@ -27,7 +26,7 @@ function Page({ muscle }: { muscle: Muscle }) {
   const origin = useMemo(() => readOrigin(muscle.id, state), [muscle.id, state]);
   const [matches, setMatches] = useState<string[]>([]);
   const [moving, setMoving] = useState(false);
-  const [playing, setPlaying] = useState(!calm);
+  const [playing, setPlaying] = useState(true);
   const [at, setAt] = useState<{ step: number; side: string }>({ step: 0, side: 'right' });
   const sex = useSex();
   useEffect(() => { window.scrollTo(0, 0); document.title = `${muscle.name} stretch | stretch it`; }, [muscle.name]);
@@ -54,8 +53,8 @@ function Page({ muscle }: { muscle: Muscle }) {
   // Suggestions are shown on the standing body, where the clicked spot is.
   const suggest = useCallback((ids: string[]) => { setMatches(ids); if (ids.length) setMoving(false); }, []);
 
-  /** Coming back to the animation always begins it again. */
-  const animate = () => { if (moving) return; setAt({ step: 0, side: move!.both ? 'both' : 'right' }); setPlaying(!calm); setMoving(true); setMatches([]); };
+  /** Always begins at step 1 and plays, even with reduced motion on: the tap itself asks for movement, and Pause is right there. */
+  const animate = () => { if (moving) return; setAt({ step: 0, side: move!.both ? 'both' : 'right' }); setPlaying(true); setMoving(true); setMatches([]); };
 
   return (
     <div className="page">
