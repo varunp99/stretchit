@@ -7,7 +7,6 @@ import SexToggle from '../components/SexToggle';
 import { musclePath } from '../links';
 import { useSex } from '../sex';
 
-const views = { Front: 0, Back: Math.PI, 'Left side': Math.PI / 2, 'Right side': -Math.PI / 2 } as const;
 const depths = [['Surface', 1], ['Middle', 2], ['Deep', 3]] as const;
 const touchScreen = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 const HOVER = '#1d49c9';
@@ -45,12 +44,12 @@ export default function Explorer() {
   const [hover, setHover] = useState<string | null>(null);
   const [tapped, setTapped] = useState<Hit | null>(null);
   const [depth, setDepth] = useState(left.depth);
-  const [cam, setCam] = useState(() => pose(left.azimuth));
+  const [cam] = useState(() => pose(left.azimuth));
   const sex = useSex();
   const go = useNavigate();
   useEffect(() => { document.title = 'stretch it: find a stretch for any muscle'; }, []);
 
-  useEffect(() => { left.depth = depth; left.azimuth = cam.azimuth; }, [depth, cam]);
+  useEffect(() => { left.depth = depth; }, [depth]);
   useEffect(() => { setHover(null); setTapped(null); }, [sex]);
 
   const id = hover ?? tapped?.id ?? null;
@@ -93,10 +92,6 @@ export default function Explorer() {
       </div>
       <div className="panel right">
       <div className="controls">
-        <fieldset>
-          <legend>Turn to</legend>
-          {Object.entries(views).map(([n, a]) => <button key={n} type="button" onClick={() => setCam(pose(a))}>{n}</button>)}
-        </fieldset>
         <fieldset>
           <legend>Muscle depth</legend>
           {depths.map(([n, d]) => <button key={n} type="button" aria-pressed={depth === d} onClick={() => { setDepth(d); setHover(null); setTapped(null); }}>{n}</button>)}
