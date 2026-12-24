@@ -82,7 +82,7 @@ export default function Explorer() {
             <h2>{shown.name}</h2>
             <p>{shown.about}</p>
             <p className="state">{shown.state}</p>
-            {tapped && !hover && <button className="button" type="button" onClick={() => open(tapped)}>Open this muscle</button>}
+            {tapped && !hover && <button className="button" type="button" onClick={() => open(tapped)}>Stretch this muscle</button>}
           </>
         ) : (
           <><h2 className="idle">No muscle selected</h2><p>{touchScreen ? 'Drag to rotate and pinch to zoom. Tap a muscle to highlight it, then tap it again to open its stretch.' : 'Drag to rotate, scroll or pinch to zoom, and choose a muscle to open its stretch.'}</p></>

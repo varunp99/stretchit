@@ -17,7 +17,7 @@ async function ask(origin: Origin, body: { description?: string; direction?: Dir
   return res.json();
 }
 
-export default function Refine({ origin, onMatches }: { origin: Origin; onMatches: (ids: string[]) => void }) {
+export default function Refine({ origin, onMatches, onToggle }: { origin: Origin; onMatches: (ids: string[]) => void; onToggle: (open: boolean) => void }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -43,7 +43,7 @@ export default function Refine({ origin, onMatches }: { origin: Origin; onMatche
   const submit = (e: FormEvent) => { e.preventDefault(); if (text.trim() && !busy) void send({ description: text.trim() }); };
 
   return (
-    <details className="refine">
+    <details className="refine" onToggle={(e) => onToggle(e.currentTarget.open)}>
       <summary>Not the right muscle?</summary>
       <form onSubmit={submit}>
         <label htmlFor="why">{result?.question ?? 'Where is the right one, compared with the highlighted muscle?'}</label>

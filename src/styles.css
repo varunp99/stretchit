@@ -42,6 +42,8 @@ fieldset button:hover,.nudge button:hover:enabled{border-color:var(--ink)}
 fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 
 .page{min-height:100vh;background:var(--paper)}
+.bar{display:flex;align-items:center;height:4rem;padding:0 clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line)}
+.bar a{color:var(--ink);text-decoration:none;font-size:1.35rem;font-weight:650;letter-spacing:-.015em}
 .refine{background:var(--stage);border-bottom:1px solid var(--line);padding:.85rem clamp(1rem,4vw,3rem)}
 .refine summary{cursor:pointer;font-weight:600;width:fit-content}
 .refine form{display:grid;grid-template-columns:minmax(0,34rem) auto;gap:.4rem .8rem;align-items:end;justify-content:start;margin-top:.9rem}

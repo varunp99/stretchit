@@ -24,16 +24,19 @@ export default function MusclePage() {
 function Page({ muscle }: { muscle: Muscle }) {
   const { state } = useLocation();
   const origin = useMemo(() => readOrigin(muscle.id, state), [muscle.id, state]);
-  const [matches, setMatches] = useState<string[]>([]);
-  const [moving, setMoving] = useState(false);
+  const [found, setFound] = useState<string[]>([]);
+  const [asking, setAsking] = useState(false); // "Not the right muscle?" is open
   const [playing, setPlaying] = useState(true);
-  const [at, setAt] = useState<{ step: number; side: string }>({ step: 0, side: 'right' });
+  const [at, setAt] = useState<{ step: number; side: string } | null>(null);
   const sex = useSex();
   useEffect(() => { window.scrollTo(0, 0); document.title = `${muscle.name} stretch | stretch it`; }, [muscle.name]);
 
   const st = muscle.status;
   const stretch = st.kind === 'ready' ? stretchById.get(st.stretch)! : undefined;
   const move = stretch && moves[stretch.id];
+  // Directions and suggestions only make sense on the standing body, where the clicked spot is.
+  const moving = Boolean(move) && !asking;
+  const matches = useMemo(() => (moving ? [] : found), [moving, found]);
   const near = st.kind === 'ready' ? undefined : muscleById.get(st.near ?? '');
   const note = femaleNote(muscle.id, stretch?.id);
 
@@ -50,33 +53,25 @@ function Page({ muscle }: { muscle: Muscle }) {
   const depth = Math.max(muscle.layer, ...matches.map((id) => muscleById.get(id)!.layer));
   const onStep = useCallback((step: number, side: string) => setAt({ step, side }), []);
   const movement = useMemo(() => (moving && move ? { move, on: playing, onStep } : undefined), [moving, move, playing, onStep]);
-  // Suggestions are shown on the standing body, where the clicked spot is.
-  const suggest = useCallback((ids: string[]) => { setMatches(ids); if (ids.length) setMoving(false); }, []);
-
-  /** Always begins at step 1 and plays, even with reduced motion on: the tap itself asks for movement, and Pause is right there. */
-  const animate = () => { if (moving) return; setAt({ step: 0, side: move!.both ? 'both' : 'right' }); setPlaying(true); setMoving(true); setMatches([]); };
+  // Closing the box starts the stretch again, unless Play already brought it back.
+  const ask = (open: boolean) => { if (open !== asking) { setAsking(open); setPlaying(!open); } };
+  const suggest = (ids: string[]) => { setFound(ids); ask(true); };
 
   return (
     <div className="page">
-      <Refine origin={origin} onMatches={suggest} />
+      <header className="bar"><Link to="/">stretch it.</Link></header>
+      <Refine origin={origin} onMatches={suggest} onToggle={ask} />
       <div className="cols">
         <aside>
           <Body quiet sex={sex} pose={pose} depth={depth} colors={colors} movement={movement} label={moving ? `Animated body doing the ${stretch!.name.toLowerCase()}` : `${muscle.name} highlighted on the body`} fallback="3D view is not available in this browser." />
-          {movement && (
+          {move && (
             <div className="caption">
-              <button type="button" onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
-              <p><strong>Step {at.step + 1}{at.side === 'both' ? '.' : `, ${at.side} side.`}</strong> {stretch!.steps[at.step]}</p>
+              <button type="button" onClick={() => { setAsking(false); setPlaying(!playing); }}>{playing ? 'Pause' : 'Play'}</button>
+              {moving ? at && <p><strong>Step {at.step + 1}{at.side === 'both' ? '.' : `, ${at.side} side.`}</strong> {stretch!.steps[at.step]}</p> : <p>Shown standing, so you can point to the right muscle.</p>}
             </div>
           )}
           {matches.length > 0 && <p className="key"><i style={{ background: BEFORE }} />The muscle you chose{matches.map((id, i) => <span key={id}><i style={{ background: matchColors[i] }} />{muscleById.get(id)!.name}</span>)}</p>}
           <div className="views">
-            {move && (
-              <fieldset>
-                <legend>Show</legend>
-                <button type="button" aria-pressed={!moving} onClick={() => setMoving(false)}>Muscle</button>
-                <button type="button" aria-pressed={moving} onClick={animate}>Animation</button>
-              </fieldset>
-            )}
             <SexToggle />
           </div>
           <Link to="/">Back to the body map</Link>
