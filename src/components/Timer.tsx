@@ -20,12 +20,15 @@ export default function Timer({ seconds, times }: { seconds: number; times: numb
   }, [on, seconds, total]); // eslint-disable-line react-hooks/exhaustive-deps
   const done = Math.floor(held / each), left = Math.ceil((each - (held % each)) / 1000);
   return (
-    <div className="timer" role="group" aria-label="Hold timer">
-      <button type="button" onClick={() => { wake(); if (held === total) setHeld(0); setOn(!on); }} aria-label={on ? 'Pause the timer' : 'Start the timer'}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={on ? 'M6 4.5h4v15H6zM14 4.5h4v15h-4z' : 'M7 4.5v15l12-7.5z'} /></svg>
-      </button>
-      <span role="timer" aria-label={`${left} seconds left`}>{left}s</span>
-      <span aria-live="polite" aria-label={times ? `${done} of ${times} done` : `Done ${done} times`}>{times ? `${done}/${times}` : `${done}x`}</span>
+    <div className="timed">
+      <div className="timer" role="group" aria-label="Hold timer">
+        <button type="button" onClick={() => { wake(); if (held === total) setHeld(0); setOn(!on); }} aria-label={on ? 'Pause the timer' : 'Start the timer'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={on ? 'M6 4.5h4v15H6zM14 4.5h4v15h-4z' : 'M7 4.5v15l12-7.5z'} /></svg>
+        </button>
+        <span role="timer" aria-label={`${left} seconds left`}>{left}s</span>
+        <span aria-live="polite" aria-label={times ? `${done} of ${times} done` : `Done ${done} times`}>{times ? `${done}/${times}` : `${done}x`}</span>
+      </div>
+      <svg className="sound" viewBox="0 0 24 24" role="img" aria-label="Plays a sound every second"><title>Plays a sound every second</title><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /></svg>
     </div>
   );
 }
