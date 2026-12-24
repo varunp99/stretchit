@@ -3,14 +3,12 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { femaleNote, type Note } from '../../shared/female';
 import { muscleById, type Muscle } from '../../shared/muscles';
 import { centroid } from '../../shared/spatial';
-import { stretchById, type Source, type Stretch } from '../../shared/stretches';
+import { repeats, stretchById, type Source, type Stretch } from '../../shared/stretches';
 import { moves } from '../body/moves';
 import Body, { type Pose } from '../components/Body';
 import Refine, { matchColors } from '../components/Refine';
-import SexToggle from '../components/SexToggle';
 import Timer from '../components/Timer';
 import { musclePath, readOrigin } from '../links';
-import { useSex } from '../sex';
 
 const BEFORE = '#5b6b6e'; // the first muscle, once other suggestions are lit up
 
@@ -28,53 +26,45 @@ function Page({ muscle }: { muscle: Muscle }) {
   const [asking, setAsking] = useState(false); // "Not the right muscle?" is open
   const [playing, setPlaying] = useState(true);
   const [at, setAt] = useState<{ step: number; side: string } | null>(null);
-  const sex = useSex();
   useEffect(() => { window.scrollTo(0, 0); document.title = `${muscle.name} stretch | stretch it`; }, [muscle.name]);
 
   const st = muscle.status;
   const stretch = st.kind === 'ready' ? stretchById.get(st.stretch)! : undefined;
   const move = stretch && moves[stretch.id];
-  // Directions and suggestions only make sense on the standing body, where the clicked spot is.
-  const moving = Boolean(move) && !asking;
-  const matches = useMemo(() => (moving ? [] : found), [moving, found]);
+  // Suggestions light up on the body while the box is open. The stretch itself carries on, or stays paused.
+  const matches = useMemo(() => (asking ? found : []), [asking, found]);
   const near = st.kind === 'ready' ? undefined : muscleById.get(st.near ?? '');
   const note = femaleNote(muscle.id, stretch?.id);
 
   const pose = useMemo<Pose>(() => {
-    if (moving && move) return { ...move.view, azimuth: move.from?.[muscle.id] ?? move.view.azimuth };
+    if (move) return { ...move.view, azimuth: move.from?.[muscle.id] ?? move.view.azimuth };
     // Centred on the body, and far enough back to show the left and the right one.
     const c = centroid(muscle.id, origin.side), p = origin.point ?? c;
     const apart = (Math.abs(c[0]) + 0.08) * Math.abs(Math.cos(origin.azimuth));
     return { target: [0, (c[1] + p[1]) / 2, (c[2] + p[2]) / 2], azimuth: origin.azimuth, distance: Math.max(1.25, apart / 0.2) };
-  }, [muscle.id, origin, moving, move]);
+  }, [muscle.id, origin, move]);
   const colors = useMemo<Record<string, string>>(() => (matches.length
     ? { [muscle.id]: BEFORE, ...Object.fromEntries(matches.map((id, i) => [id, matchColors[i]])) }
     : { [muscle.id]: matchColors[0] }), [muscle.id, matches]);
   const depth = Math.max(muscle.layer, ...matches.map((id) => muscleById.get(id)!.layer));
   const onStep = useCallback((step: number, side: string) => setAt({ step, side }), []);
-  const movement = useMemo(() => (moving && move ? { move, on: playing, onStep } : undefined), [moving, move, playing, onStep]);
-  // Closing the box starts the stretch again, unless Play already brought it back.
-  const ask = (open: boolean) => { if (open !== asking) { setAsking(open); setPlaying(!open); } };
-  const suggest = (ids: string[]) => { setFound(ids); ask(true); };
+  const movement = useMemo(() => (move ? { move, on: playing, onStep } : undefined), [move, playing, onStep]);
 
   return (
     <div className="page">
-      <header className="bar"><Link to="/">stretch it.</Link></header>
-      <Refine origin={origin} onMatches={suggest} onToggle={ask} />
+      <header className="bar"><Link to="/">stretch it.</Link><Link className="back" to="/">back</Link></header>
+      <Refine origin={origin} onMatches={setFound} onToggle={setAsking} />
       <div className="cols">
         <aside>
-          <Body quiet sex={sex} pose={pose} depth={depth} colors={colors} movement={movement} label={moving ? `Animated body doing the ${stretch!.name.toLowerCase()}` : `${muscle.name} highlighted on the body`} fallback="3D view is not available in this browser." />
+          <Body quiet pose={pose} depth={depth} colors={colors} movement={movement} label={move ? `Animated body doing the ${stretch!.name.toLowerCase()}` : `${muscle.name} highlighted on the body`} fallback="3D view is not available in this browser." />
           {move && (
             <div className="caption">
-              <button type="button" onClick={() => { setAsking(false); setPlaying(!playing); }}>{playing ? 'Pause' : 'Play'}</button>
-              {moving ? at && <p><strong>Step {at.step + 1}{at.side === 'both' ? '.' : `, ${at.side} side.`}</strong> {stretch!.steps[at.step]}</p> : <p>Shown standing, so you can point to the right muscle.</p>}
+              <button type="button" onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
+              {at && <p><strong>Step {at.step + 1}{at.side === 'both' ? '.' : `, ${at.side} side.`}</strong> {stretch!.steps[at.step]}</p>}
             </div>
           )}
           {matches.length > 0 && <p className="key"><i style={{ background: BEFORE }} />The muscle you chose{matches.map((id, i) => <span key={id}><i style={{ background: matchColors[i] }} />{muscleById.get(id)!.name}</span>)}</p>}
-          <div className="views">
-            <SexToggle />
-          </div>
-          <Link to="/">Back to the body map</Link>
+          {stretch && <Timer seconds={stretch.seconds} times={repeats(stretch)} />}
         </aside>
         <main>
           <h1>{muscle.name}</h1>
@@ -120,10 +110,6 @@ function StretchView({ s, note, women, animated }: { s: Stretch; note?: string; 
           <ol className="steps">{s.steps.map((x) => <li key={x}>{x}</li>)}</ol>
           <p><strong>Where you should feel it:</strong> {s.feel}</p>
         </details>
-        <div className="dose">
-          <dl><div><dt>Hold</dt><dd>{s.hold}</dd></div><div><dt>Repeat</dt><dd>{s.repeat}</dd></div><div><dt>You need</dt><dd>{s.need}</dd></div></dl>
-          <Timer seconds={s.seconds} />
-        </div>
       </section>
       <section>
         <h2>Tips and tricks</h2>

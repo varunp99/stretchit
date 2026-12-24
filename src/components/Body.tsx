@@ -4,8 +4,7 @@ import { memo, Suspense, useCallback, useEffect, useMemo, useRef, useState, type
 import * as THREE from 'three';
 import type { Side } from '../../shared/muscles';
 import { parseKey, type Origin } from '../../shared/spatial';
-import { bodyModel, referencePoint, type BodyPart } from '../body/model';
-import type { Sex } from '../sex';
+import { bodyModel, type BodyPart } from '../body/model';
 import Mover, { type Playing } from './Mover';
 
 const MODEL = `${import.meta.env.BASE_URL}models/body.glb`;
@@ -14,8 +13,7 @@ useGLTF.preload(MODEL, false);
 const std = (color: string, roughness = 0.62) => new THREE.MeshStandardMaterial({ color, roughness });
 const mats = {
   1: std('#bf7565'), 2: std('#ab5f54'), 3: std('#944d47'),
-  bone: std('#ebe5d6', 0.8), tissue: std('#dcd3c4', 0.7), quiet: std('#c9c3bb', 0.85), breast: std('#d8ab8a', 0.8),
-  veil: new THREE.MeshStandardMaterial({ color: '#d8ab8a', roughness: 0.8, transparent: true, opacity: 0.5, depthWrite: false }), // the chest muscle shows through
+  bone: std('#ebe5d6', 0.8), tissue: std('#dcd3c4', 0.7), quiet: std('#c9c3bb', 0.85),
 };
 const glow = new Map<string, THREE.Material>();
 const glowMat = (c: string) => {
@@ -31,7 +29,6 @@ export interface Hit { id: string; origin: Origin; touch: boolean }
 interface ModelProps {
   depth: number;                       // hide muscles above this layer
   colors: Record<string, string>;      // highlighted muscles by id; both sides light up
-  sex?: Sex;
   movement?: Playing;                  // play this stretch instead of standing still
   quiet?: boolean;                     // fade everything that is not highlighted
   onHover?: (id: string | null) => void;
@@ -39,11 +36,10 @@ interface ModelProps {
 }
 
 /** What a part looks like right now, or null when it is hidden. */
-function painter({ depth, colors, quiet, sex }: ModelProps) {
+function painter({ depth, colors, quiet }: ModelProps) {
   return (p: BodyPart, side?: string): THREE.Material | null => {
     const color = colors[p.id];
     if (color && (!side || p.name.endsWith(side))) return glowMat(color);
-    if (p.id === 'breast') return sex === 'female' && depth === 1 ? (!quiet ? mats.breast : colors['pectoralis-major'] ? mats.veil : mats.quiet) : null;
     if (p.layer && p.layer < depth && !color) return null;
     if (p.id === 'tissue' && depth > 1) return null;
     return p.id === 'skeleton' ? mats.bone : p.id === 'tissue' ? mats.tissue : quiet ? mats.quiet : mats[p.layer as 1 | 2 | 3];
@@ -51,14 +47,14 @@ function painter({ depth, colors, quiet, sex }: ModelProps) {
 }
 
 function Model(props: ModelProps) {
-  const { depth, colors, quiet, sex = 'male', movement, onHover, onPick } = props;
+  const { depth, colors, quiet, movement, onHover, onPick } = props;
   const { scene } = useGLTF(MODEL, false);
   const camera = useThree((s) => s.camera);
   const invalidate = useThree((s) => s.invalidate);
   const down = useRef(false);
   const touch = useRef(false); // from the press, because not every browser says what kind of pointer made a click
-  const { parts } = useMemo(() => bodyModel(scene, sex), [scene, sex]);
-  const paint = useMemo(() => painter({ depth, colors, quiet, sex }), [depth, colors, quiet, sex]);
+  const { parts } = useMemo(() => bodyModel(scene), [scene]);
+  const paint = useMemo(() => painter({ depth, colors, quiet }), [depth, colors, quiet]);
   useEffect(() => invalidate(), [paint, movement, invalidate]);
   useEffect(() => {
     const up = () => { down.current = false; };
@@ -79,13 +75,13 @@ function Model(props: ModelProps) {
       const id = idOf(e);
       if (!id || e.delta > 5) return; // a drag is a rotation, not a choice
       const { side } = parseKey(e.object.name);
-      onPick({ id, touch: touch.current, origin: { muscle: id, side: side as Side, azimuth: Math.atan2(camera.position.x - e.point.x, camera.position.z - e.point.z), point: referencePoint(e) } });
+      onPick({ id, touch: touch.current, origin: { muscle: id, side: side as Side, azimuth: Math.atan2(camera.position.x - e.point.x, camera.position.z - e.point.z), point: e.point.toArray() } });
     },
   };
 
-  if (movement) return <Mover scene={scene} sex={sex} movement={movement} paint={paint} />;
+  if (movement) return <Mover scene={scene} movement={movement} paint={paint} />;
   return (
-    <Bvh key={sex} firstHitOnly>
+    <Bvh firstHitOnly>
       <group {...interactive}>
         {parts.map((p) => { const material = paint(p); return material && <Part key={p.name} name={p.name} geometry={p.geometry} material={material} />; })}
       </group>

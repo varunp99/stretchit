@@ -1,4 +1,4 @@
-// Gives every vertex of the model the joints it moves with, so the body can be posed and reshaped.
+// Gives every vertex of the model the joints it moves with, so the body can be posed.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { MeshBVH } from 'three-mesh-bvh';
@@ -147,31 +147,4 @@ export function makeRig(bones: Bone[]) {
   }
   const report = () => { const n: Record<string, string[]> = {}; for (const b of info) (n[b.seg] ??= []).push(b.name); return n; };
   return { joints, muscle, skeleton, report, tissue: (geo: THREE.BufferGeometry) => pack(verts(geo).map((v) => (v.y > 0.6 ? axial(v) : null)).map((w, i) => w ?? new Map([[J(geo.attributes.position.getX(i) > 0 ? 'shinL' : 'shinR'), 0.5], [J(geo.attributes.position.getX(i) > 0 ? 'thighL' : 'thighR'), 0.5]]))) };
-}
-
-/** Breast tissue for the female body: a shallow mound resting on the chest muscles, from the second to the sixth rib. */
-export function breast(s: 1 | -1, chest: THREE.BufferGeometry[]) {
-  const tree = new MeshBVH(mergeGeometries(chest.map((g) => g.clone())));
-  const hit = (x: number, y: number) => { const h = tree.raycastFirst(new THREE.Ray(V(x * s, y, 0.4), V(0, 0, -1)), THREE.DoubleSide); return h ? 0.4 - h.distance : -1; };
-  // Where the ribs curve away at the side, or at the gap over the breastbone, use the nearest spot that faces forward.
-  const wall = (x: number, y: number) => { const way = x > 0.05 ? -0.004 : 0.004; let z = hit(x, y); for (let n = 0; z < 0.022 && n < 20; n++) z = hit((x += way), y); return z; };
-  const RINGS = 22, SPOKES = 56, cx = 0.09, cy = 1.283;
-  const p: number[] = [], ix: number[] = [];
-  const point = (r: number, a: number) => {
-    const c = Math.cos(a), t = Math.sin(a);
-    const x = cx + c * r * (c > 0 ? 0.066 : 0.074), y = cy + t * r * (t > 0 ? 0.102 : 0.064);
-    let sum = 0, n = 0;
-    for (const dx of [-0.012, 0, 0.012]) for (const dy of [-0.012, 0, 0.012]) { sum += wall(x + dx, y + dy); n++; }
-    const lift = (1 - r * r) ** 1.35 * (t > 0 ? 1 - 0.3 * t * r : 1 + 0.35 * -t * r); // fuller below, sloping above
-    const h = 0.052 * lift - 0.0025;
-    return V((x + h * 0.2) * s, y - h * 0.3, sum / n + h);
-  };
-  p.push(...point(0, 0).toArray());
-  for (let r = 1; r <= RINGS; r++) for (let a = 0; a < SPOKES; a++) p.push(...point(r / RINGS, (a / SPOKES) * Math.PI * 2).toArray());
-  const at = (r: number, a: number) => (r === 0 ? 0 : 1 + (r - 1) * SPOKES + (a % SPOKES));
-  const tri = (a: number, b: number, c: number) => (s > 0 ? ix.push(a, b, c) : ix.push(a, c, b));
-  for (let a = 0; a < SPOKES; a++) { tri(0, at(1, a), at(1, a + 1)); for (let r = 1; r < RINGS; r++) { tri(at(r, a), at(r + 1, a), at(r + 1, a + 1)); tri(at(r, a), at(r + 1, a + 1), at(r, a + 1)); } }
-  const g = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3));
-  g.setIndex(ix); g.computeVertexNormals();
-  return g;
 }

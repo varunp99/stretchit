@@ -10,7 +10,7 @@ import { locate } from '../shared/locate';
 import { muscleById, muscles } from '../shared/muscles';
 import { allKeys, defaultAzimuth, directionsIn, nearby, parseKey, rankByDirection, surfacePoint } from '../shared/spatial';
 import points from '../shared/surface-points.json';
-import { stretchById, stretches } from '../shared/stretches';
+import { repeats, stretchById, stretches } from '../shared/stretches';
 
 describe('catalogue', () => {
   it('has unique ids and every muscle on the model', () => {
@@ -24,6 +24,11 @@ describe('catalogue', () => {
       else if (s.near) { expect(muscleById.has(s.near), id).toBe(true); expect(s.near).not.toBe(id); }
     }
     for (const s of stretches) expect(muscles.some((m) => m.status.kind === 'ready' && m.status.stretch === s.id), s.id).toBe(true);
+  });
+  it('counts repeats up to the most the sources give', () => {
+    expect(repeats(stretchById.get('figure-four')!)).toBe(4); // 2 to 4 times each side
+    expect(repeats(stretchById.get('finger-hook')!)).toBe(10);
+    expect(stretches.filter((s) => !repeats(s)).map((s) => s.id)).toEqual(['behind-back-pull']); // as needed
   });
   it('leaves nothing from the obliques in front of the abs', () => {
     const near = (x: number, y: number, id: string) => (points as unknown as Record<string, number[][]>)[`${id}__right`].filter((p) => Math.hypot(p[0] - x, p[1] - y) < 0.02);

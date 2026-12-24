@@ -10,7 +10,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { muscles } from '../shared/muscles';
-import { breast, makeRig } from './rig';
+import { makeRig } from './rig';
 
 const g = globalThis as any;
 g.window ??= g;
@@ -169,8 +169,6 @@ for (const [key, geos] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
 }
 const bands = simplify(tissue, 0.2, 1500, 0.004);
 add('tissue', bands, rig.tissue(bands));
-const chest = ['pectoralis-major', 'serratus-anterior', 'external-oblique', 'rectus-abdominis', 'intercostals'].flatMap((id) => [`${id}__left`, `${id}__right`]).flatMap((k) => groups.get(k)!);
-for (const [side, s] of [['left', 1], ['right', -1]] as const) { const geo = breast(s, chest); add(`breast__${side}`, geo, rig.muscle('breast', side, geo)); }
 
 const frame = simplify(bones.map((b) => b.geo), 0.14, 20000, 0.002);
 add('skeleton', frame, rig.skeleton(frame));

@@ -1,5 +1,5 @@
 body.glb is adapted from the Z-Anatomy FBX models (github.com/LluisV/Z-Anatomy).
-Changes: muscles grouped and renamed, fascia, bursae and labels removed, the tendon sheet of the side abdominal muscles trimmed where it covers the rectus abdominis, geometry simplified and compressed, joint weights added for animation, breast tissue added (drawn for this site, not part of the source models). The website reshapes the same model in the browser to show a female body.
+Changes: muscles grouped and renamed, fascia, bursae and labels removed, the tendon sheet of the side abdominal muscles trimmed where it covers the rectus abdominis, geometry simplified and compressed, joint weights added for animation.
 
 "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan"
 "Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0"

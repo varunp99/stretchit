@@ -16,6 +16,9 @@ export interface Stretch {
   sources: Source[];
 }
 
+/** The most times the sources say to repeat it (on each side, where there are two), or null when they give no number. */
+export const repeats = (s: Stretch) => Number(/(\d+) times/.exec(s.repeat)?.[1]) || null;
+
 const orthoKnee = { title: 'Knee Conditioning Program', publisher: 'OrthoInfo, American Academy of Orthopaedic Surgeons', url: 'https://www.orthoinfo.org/recovery/knee-conditioning-program' };
 const orthoFoot = { title: 'Foot and Ankle Conditioning Program', publisher: 'OrthoInfo, American Academy of Orthopaedic Surgeons', url: 'https://www.orthoinfo.org/recovery/foot-and-ankle-conditioning-program/' };
 const mayo = { title: 'A guide to basic stretches', publisher: 'Mayo Clinic', url: 'https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848' };

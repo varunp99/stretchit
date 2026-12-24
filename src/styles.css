@@ -42,8 +42,9 @@ fieldset button:hover,.nudge button:hover:enabled{border-color:var(--ink)}
 fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 
 .page{min-height:100vh;background:var(--paper)}
-.bar{display:flex;align-items:center;height:4rem;padding:0 clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:4rem;padding:0 clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line)}
 .bar a{color:var(--ink);text-decoration:none;font-size:1.35rem;font-weight:650;letter-spacing:-.015em}
+.bar .back{color:var(--soft);text-decoration:underline;font-size:.95rem;font-weight:400;letter-spacing:0;padding:.5rem 0}
 .refine{background:var(--stage);border-bottom:1px solid var(--line);padding:.85rem clamp(1rem,4vw,3rem)}
 .refine summary{cursor:pointer;font-weight:600;width:fit-content}
 .refine form{display:grid;grid-template-columns:minmax(0,34rem) auto;gap:.4rem .8rem;align-items:end;justify-content:start;margin-top:.9rem}
@@ -60,10 +61,10 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
 .error,.safety{color:var(--warn);margin:.7rem 0;max-width:44rem}
 .cols{display:grid;grid-template-columns:minmax(16rem,24rem) minmax(0,40rem);gap:clamp(1.5rem,5vw,4.5rem);padding:2rem clamp(1rem,4vw,3rem) 4rem;max-width:78rem}
 .cols aside{position:sticky;top:1.5rem;align-self:start}
-.cols aside .stage{height:min(66vh,34rem);background:var(--stage);border-radius:10px;overflow:hidden;margin-bottom:.7rem}
+/* Leaves room on screen for the header above and the caption and timer below. */
+.cols aside .stage{height:clamp(15rem,100vh - 21rem,34rem);background:var(--stage);border-radius:10px;overflow:hidden;margin-bottom:.7rem}
 .key{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center;font-size:.88rem;margin-bottom:.6rem}
 .key i{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.35rem}
-.views{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;margin-bottom:.9rem}
 .caption{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;min-height:4.6rem;margin-bottom:.6rem;font-size:.94rem;line-height:1.4}
 .caption button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;width:4.6rem}
 .how{margin-top:.8rem}.how summary{cursor:pointer;font-weight:600;width:fit-content}
@@ -72,16 +73,12 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
 .cols section{margin-top:2.2rem}
 .cols section h2{font-size:1.5rem;margin-bottom:.5rem}
 .note{margin-top:.6rem;color:var(--soft)}
-.dose{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 2.2rem;margin:1.2rem 0 0;padding:.9rem 0;border-block:1px solid var(--line)}
-.dose dl{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem}
-.timer{display:grid;grid-template-columns:repeat(3,4rem);height:2.9rem;border:1px solid var(--soft);border-radius:8px;overflow:hidden;background:#fff;font-weight:650;font-variant-numeric:tabular-nums}
+.timer{width:fit-content;display:grid;grid-template-columns:repeat(3,4rem);height:2.9rem;border:1px solid var(--soft);border-radius:8px;overflow:hidden;background:#fff;font-weight:650;font-variant-numeric:tabular-nums}
 .timer>*{display:grid;place-items:center}
 .timer>*+*{border-left:1px solid var(--line)}
 .timer button{border:0;background:var(--blue);color:#fff;padding:0;outline-offset:-5px}
 .timer button:focus-visible{outline-color:#fff}
 .timer svg{width:1.4rem;fill:currentColor}
-.dose dt{font-size:.88rem;color:var(--soft)}
-.dose dd{font-weight:600}
 .steps{padding-left:1.4rem;margin:.9rem 0 1rem}
 .steps li{margin-bottom:.55rem;padding-left:.3rem}
 .steps li::marker{font-weight:650;color:var(--blue)}

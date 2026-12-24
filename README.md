@@ -38,8 +38,8 @@ The published site has no server, so "Not the right muscle?" matches direction w
 - `src/body/pose.ts`: turns a pose into joint positions
 - `src/body/props.ts`: the mat, walls, door frames and chairs
 - `src/pips.ts`: the timer sounds
-- `src/body/model.ts`: loads the body and reshapes it for the female version
-- `scripts/rig.ts`: joints, how each muscle follows them, and the breast tissue
+- `src/body/model.ts`: loads the body
+- `scripts/rig.ts`: joints, and how each muscle follows them
 - `shared/spatial.ts`: which muscles are near a click, and in which direction on screen
 - `shared/locate.ts`: matching by position, without Claude
 - `server/prompt.ts`: the prompt sent to Claude

@@ -17,6 +17,12 @@ async function ask(origin: Origin, body: { description?: string; direction?: Dir
   return res.json();
 }
 
+/** Directions are measured on the standing body from where it was seen, which a stretching body no longer shows. */
+function seenFrom(azimuth: number) {
+  const front = Math.cos(azimuth), left = Math.sin(azimuth);
+  return Math.abs(front) >= Math.abs(left) ? (front > 0 ? 'the front' : 'the back') : left > 0 ? 'its left side' : 'its right side';
+}
+
 export default function Refine({ origin, onMatches, onToggle }: { origin: Origin; onMatches: (ids: string[]) => void; onToggle: (open: boolean) => void }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -52,7 +58,7 @@ export default function Refine({ origin, onMatches, onToggle }: { origin: Origin
         <button className="button" disabled={busy || !text.trim()}>{busy ? 'Looking…' : 'Suggest muscles'}</button>
       </form>
       <div className="nudge" role="group" aria-label="Or pick a direction">
-        <span>Or pick a direction, as seen on the model:</span>
+        <span>Or pick a direction, looking at a standing body from {seenFrom(origin.azimuth)}:</span>
         {buttons.map(([d, n]) => <button key={d} type="button" disabled={busy} onClick={() => void send({ direction: d })}>{n}</button>)}
       </div>
       <div aria-live="polite">

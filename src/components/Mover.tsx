@@ -6,7 +6,6 @@ import { bodyModel, joints, type BodyPart } from '../body/model';
 import { paced, type Move } from '../body/moves';
 import { blend, mirror, solve, type Solved } from '../body/pose';
 import { scenery } from '../body/props';
-import type { Sex } from '../sex';
 
 type Turn = 'left' | 'right' | 'both';
 export interface Playing { move: Move; on: boolean; onStep: (step: number, side: Turn) => void }
@@ -14,9 +13,9 @@ interface Beat { from: Solved; to: Solved; start: number; move: number; stay: nu
 const SWING = 1.6; // seconds the camera takes to cross over when the sides change
 const ease = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 
-export default function Mover({ scene, sex, movement: { move, on, onStep }, paint }: { scene: THREE.Object3D; sex: Sex; movement: Playing; paint: (part: BodyPart, side?: string) => THREE.Material | null }) {
+export default function Mover({ scene, movement: { move, on, onStep }, paint }: { scene: THREE.Object3D; movement: Playing; paint: (part: BodyPart, side?: string) => THREE.Material | null }) {
   const invalidate = useThree((s) => s.invalidate);
-  const model = useMemo(() => bodyModel(scene, sex), [scene, sex]);
+  const model = useMemo(() => bodyModel(scene), [scene]);
   const { beats, length } = useMemo(() => {
     const list: Beat[] = [];
     const rest = model.joints, frames = paced(move.frames), right = frames.map((f) => solve(rest, f.pose)), left = frames.map((f) => solve(rest, mirror(f.pose)));
