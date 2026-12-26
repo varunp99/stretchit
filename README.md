@@ -37,7 +37,6 @@ The published site has no server, so "Not the right muscle?" matches direction w
 - `src/body/moves.ts`: the animated stretches, written for the right side and mirrored for the left
 - `src/body/pose.ts`: turns a pose into joint positions
 - `src/body/props.ts`: the mat, walls, door frames and chairs
-- `src/pips.ts`: the timer sounds
 - `src/body/model.ts`: loads the body
 - `scripts/rig.ts`: joints, and how each muscle follows them
 - `shared/spatial.ts`: which muscles are near a click, and in which direction on screen

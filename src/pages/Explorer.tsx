@@ -69,28 +69,27 @@ export default function Explorer() {
   return (
     <main className="explorer">
       <Body wide pose={cam} depth={depth} colors={colors} onHover={setHover} onPick={pick} label="Rotatable 3D model of the muscles of the human body" />
-      <div className="panel left">
-      <section className="readout" aria-live="polite">
-        {shown ? (
-          <>
-            <h2>{shown.name}</h2>
-            <p>{shown.about}</p>
-            <p className="state">{shown.state}</p>
-            {tapped && !hover && <button className="button" type="button" onClick={() => open(tapped)}>Stretch this muscle</button>}
-          </>
-        ) : (
-          <><h2 className="idle">No muscle selected</h2><p>{touchScreen ? 'Drag to rotate and pinch to zoom. Tap a muscle to highlight it, then tap it again to open its stretch.' : 'Drag to rotate, scroll or pinch to zoom, and choose a muscle to open its stretch.'}</p></>
-        )}
-      </section>
-      <Search />
-      </div>
-      <div className="panel right">
+      <div className="panel">
       <div className="controls">
         <fieldset>
           <legend>Muscle depth</legend>
           {depths.map(([n, d]) => <button key={n} type="button" aria-pressed={depth === d} onClick={() => { setDepth(d); setHover(null); setTapped(null); }}>{n}</button>)}
         </fieldset>
       </div>
+      <section className="readout" aria-live="polite">
+        {shown ? (
+          <>
+            {/* A hidden hyphen, so the longest names can break beside the button on a phone. */}
+            <h2>{shown.name.replace(/^(Sterno|Coraco|Brachio|Semi)(?=\w{6})/, '$1\u00AD')}</h2>
+            <p>{shown.about}</p>
+            <p className="state">{shown.state}</p>
+            {tapped && !hover && <button className="button" type="button" onClick={() => open(tapped)}>Open this muscle</button>}
+          </>
+        ) : (
+          <><h2 className="idle">{touchScreen ? 'Tap on a muscle' : 'Select a muscle'}</h2><p>{touchScreen ? 'Drag to rotate and pinch to zoom. Tap a muscle to highlight it, then tap it again to open its stretch.' : 'Drag to rotate, scroll or pinch to zoom, and choose a muscle to open its stretch.'}</p></>
+        )}
+      </section>
+      <Search />
       <header className="mast"><Link to="/about">about</Link><h1>stretch it.</h1></header>
       </div>
     </main>

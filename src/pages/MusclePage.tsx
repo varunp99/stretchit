@@ -7,7 +7,6 @@ import { repeats, stretchById, type Source, type Stretch } from '../../shared/st
 import { moves } from '../body/moves';
 import Body, { type Pose } from '../components/Body';
 import Refine, { matchColors } from '../components/Refine';
-import Timer from '../components/Timer';
 import { musclePath, readOrigin } from '../links';
 
 const BEFORE = '#5b6b6e'; // the first muscle, once other suggestions are lit up
@@ -31,6 +30,7 @@ function Page({ muscle }: { muscle: Muscle }) {
   const st = muscle.status;
   const stretch = st.kind === 'ready' ? stretchById.get(st.stretch)! : undefined;
   const move = stretch && moves[stretch.id];
+  const times = stretch && repeats(stretch);
   // Suggestions light up on the body while the box is open. The stretch itself carries on, or stays paused.
   const matches = useMemo(() => (asking ? found : []), [asking, found]);
   const near = st.kind === 'ready' ? undefined : muscleById.get(st.near ?? '');
@@ -59,12 +59,19 @@ function Page({ muscle }: { muscle: Muscle }) {
           <Body quiet pose={pose} depth={depth} colors={colors} movement={movement} label={move ? `Animated body doing the ${stretch!.name.toLowerCase()}` : `${muscle.name} highlighted on the body`} fallback="3D view is not available in this browser." />
           {move && (
             <div className="caption">
-              <button type="button" onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button>
+              <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause the animation' : 'Play the animation'}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={playing ? 'M6 4.5h4v15H6zM14 4.5h4v15h-4z' : 'M7 4.5v15l12-7.5z'} /></svg>
+              </button>
               {at && <p><strong>Step {at.step + 1}{at.side === 'both' ? '.' : `, ${at.side} side.`}</strong> {stretch!.steps[at.step]}</p>}
             </div>
           )}
           {matches.length > 0 && <p className="key"><i style={{ background: BEFORE }} />The muscle you chose{matches.map((id, i) => <span key={id}><i style={{ background: matchColors[i] }} />{muscleById.get(id)!.name}</span>)}</p>}
-          {stretch && <Timer seconds={stretch.seconds} times={repeats(stretch)} />}
+          {stretch && (
+            <>
+              <p className="dose">{times ? `Repeat ${times} times for ${stretch.seconds} seconds each.` : `Hold for ${stretch.seconds} seconds. Repeat as needed.`}</p>
+              <p className="more"><em>Scroll for instructions, tips{note && ' (including for women)'}, YouTube video, and sources.</em></p>
+            </>
+          )}
         </aside>
         <main>
           <h1>{muscle.name}</h1>

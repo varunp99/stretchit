@@ -12,21 +12,19 @@ button{cursor:pointer}
 .stage{position:relative;width:100%;height:100%;touch-action:none}
 .stage-note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);padding:2rem;pointer-events:none}
 
-.explorer{position:fixed;inset:0;overflow:hidden;display:grid;grid-template:"left stage right" minmax(0,1fr)/clamp(14rem,27vw,23rem) minmax(0,1fr) clamp(13.5rem,23vw,20.5rem)}
-/* The body is drawn only in the stage cell, so zooming slides it under the solid panels, never behind text. */
+.explorer{position:fixed;inset:0;overflow:hidden;display:grid;grid-template:"stage side" minmax(0,1fr)/minmax(0,1fr) clamp(15rem,27vw,23rem)}
+/* The body is drawn only in the stage cell, so zooming slides it under the solid panel, never behind text. */
 .explorer>.stage,.explorer>.stage-note{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden}
-.panel{background:var(--paper);display:flex;flex-direction:column;padding:1.5rem clamp(1rem,2vw,1.75rem);min-height:0;overflow-y:auto}
-.panel{justify-content:space-between;gap:1.5rem}
-.panel.left{grid-area:left;border-right:1px solid var(--line)}
-.panel.right{grid-area:right;border-left:1px solid var(--line)}
+.panel{grid-area:side;background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:1.5rem;padding:1.5rem clamp(1rem,2vw,1.75rem);min-height:0;overflow-y:auto}
 .mast{display:flex;justify-content:flex-end;align-items:baseline;gap:1rem}
 .mast a{color:var(--soft);font-size:.95rem}
 .mast h1{font-size:1.35rem;border-left:1px solid var(--line);padding-left:1rem}
-.readout h2{font-size:clamp(1.7rem,2.9vw,2.7rem);margin-bottom:.6rem;color:var(--blue)}
+/* Sized so the longest name, Sternocleidomastoid, fits on one line. */
+.readout h2{font-size:clamp(1.3rem,2.3vw,1.95rem);margin-bottom:.6rem;color:var(--blue)}
 .readout h2.idle{color:var(--ink);font-size:1.5rem}
 .readout .button{margin-top:.8rem}
 .state{margin-top:.7rem;font-weight:600}
-.search{position:relative}
+.search{position:relative;margin-top:auto}
 .search label{display:block;font-size:.88rem;color:var(--soft);margin-bottom:.3rem}
 .search input{width:100%;padding:.55rem .75rem;border:1px solid var(--soft);border-radius:6px;background:#fff}
 .search ul{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:6px;position:absolute;left:0;right:0;bottom:calc(100% + .35rem);max-height:55vh;overflow-y:auto}
@@ -61,27 +59,22 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
 .error,.safety{color:var(--warn);margin:.7rem 0;max-width:44rem}
 .cols{display:grid;grid-template-columns:minmax(16rem,24rem) minmax(0,40rem);gap:clamp(1.5rem,5vw,4.5rem);padding:2rem clamp(1rem,4vw,3rem) 4rem;max-width:78rem}
 .cols aside{position:sticky;top:1.5rem;align-self:start}
-/* Leaves room on screen for the header above and the caption and timer below. */
+/* Leaves room on screen for the header above and the caption and repeats below. */
 .cols aside .stage{height:clamp(15rem,100vh - 21rem,34rem);background:var(--stage);border-radius:10px;overflow:hidden;margin-bottom:.7rem}
 .key{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center;font-size:.88rem;margin-bottom:.6rem}
 .key i{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.35rem}
 .caption{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;min-height:4.6rem;margin-bottom:.6rem;font-size:.94rem;line-height:1.4}
-.caption button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;width:4.6rem}
+.caption button{display:grid;place-items:center;width:4rem;height:2.9rem;padding:0;border:0;border-radius:8px;background:var(--blue);color:#fff}
+.caption svg{width:1.4rem;fill:currentColor}
+.dose{font-weight:650}
+/* Only where the text is below the animation, on a phone; on a wide screen it sits beside it. */
+.more{display:none;margin-top:.3rem;font-size:.94rem;line-height:1.4;color:var(--soft)}
 .how{margin-top:.8rem}.how summary{cursor:pointer;font-weight:600;width:fit-content}
 .cols main h1{font-size:clamp(2rem,4.4vw,3.1rem)}
 .lede{font-size:1.12rem;color:var(--soft);margin-top:.6rem}
 .cols section{margin-top:2.2rem}
 .cols section h2{font-size:1.5rem;margin-bottom:.5rem}
 .note{margin-top:.6rem;color:var(--soft)}
-.timed{display:flex;align-items:center;gap:.6rem}
-.sound{width:1.3rem;color:var(--soft);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sound path:first-of-type{fill:currentColor}
-.timer{width:fit-content;display:grid;grid-template-columns:repeat(3,4rem);height:2.9rem;border:1px solid var(--soft);border-radius:8px;overflow:hidden;background:#fff;font-weight:650;font-variant-numeric:tabular-nums}
-.timer>*{display:grid;place-items:center}
-.timer>*+*{border-left:1px solid var(--line)}
-.timer button{border:0;background:var(--blue);color:#fff;padding:0;outline-offset:-5px}
-.timer button:focus-visible{outline-color:#fff}
-.timer svg{width:1.4rem;fill:currentColor}
 .steps{padding-left:1.4rem;margin:.9rem 0 1rem}
 .steps li{margin-bottom:.55rem;padding-left:.3rem}
 .steps li::marker{font-weight:650;color:var(--blue)}
@@ -113,7 +106,7 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
   .explorer::before{content:"";grid-area:top;background:var(--paper);border-bottom:1px solid var(--line);height:4rem}
   .mast h1{border:0;justify-self:start}
   .mast a{grid-area:about;background:var(--paper);padding:0 1rem .7rem;text-align:right;font-size:.92rem}
-  .search{justify-self:end;margin-right:1rem;width:min(13rem,54vw);z-index:2}
+  .search{justify-self:end;margin:0 1rem 0 0;width:min(13rem,54vw);z-index:2}
   .search label{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
   .search ul{top:calc(100% + .35rem);bottom:auto}
   .readout{grid-area:read;padding:.7rem 1rem;background:var(--paper);border-top:1px solid var(--line);overflow:auto}
@@ -126,7 +119,7 @@ fieldset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)
   .controls{grid-area:ctrl;background:var(--paper);padding:.2rem 1rem .6rem;gap:.4rem}
   fieldset button{padding:.3rem .6rem;font-size:.88rem}
   .controls legend{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
-  .cols{grid-template-columns:minmax(0,1fr);padding-top:1rem}.cols aside{position:static}.cols aside .stage{height:44vh}
+  .cols{grid-template-columns:minmax(0,1fr);padding-top:1rem}.cols aside{position:static}.cols aside .stage{height:44vh}.more{display:block}
   .refine form{grid-template-columns:minmax(0,1fr);justify-items:start}
 }
 @media(prefers-reduced-motion:no-preference){.button,fieldset button,.matches a,.nudge button{transition:background-color .12s,border-color .12s}}
